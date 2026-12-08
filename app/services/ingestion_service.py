@@ -147,13 +147,23 @@ def _ingest_row(
         payload=row,
     )
 
+    # A savepoint per row: a rejected row, or one the database refuses (e.g. a
+    # constraint violation), is undone on its own and the rest of the file
+    # continues. Only its raw record remains.
+    savepoint = connection.begin_nested()
     try:
-        # A savepoint, so a row the database refuses (e.g. a constraint
-        # violation) is undone on its own and the rest of the file continues.
-        with connection.begin_nested():
-            outcome = mapper.process_row(context, raw_record_id, row)
+        outcome = mapper.process_row(context, raw_record_id, row)
     except DBAPIError as error:
+        savepoint.rollback()
         outcome = RowOutcome.rejected(f"database rejected the row: {_database_message(error)}")
+    except BaseException:
+        savepoint.rollback()
+        raise
+    else:
+        if outcome.status == RowStatus.REJECTED:
+            savepoint.rollback()
+        else:
+            savepoint.commit()
 
     if outcome.status != RowStatus.OK:
         raw_records_repository.set_outcome(

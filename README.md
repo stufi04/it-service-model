@@ -94,7 +94,9 @@ curl -X POST http://localhost:8000/tenants/tenant-a/upload \
 
 The response is the ingestion report: row counts (ok / flagged / rejected) and every row that wasn't ok, with the reason. Uploading the exact same file again returns the existing report (HTTP 200) instead of ingesting it twice.
 
-_Mappers per source are not implemented yet: uploads currently return 501._
+Supported so far: `cmdb`. The ticket sources (`alpha`, `beta`, `legacy`) return 501 until their mappers are built.
+
+For each tenant's `cmdb_assets.csv` the report shows all rows stored and 2 rows flagged (see [Data problems](#data-problems)).
 
 ## Architecture
 
@@ -102,11 +104,34 @@ _TODO: overview and diagram._
 
 ## Design decisions and trade-offs
 
-_TODO_
+- **CIs are identified by name.** Tickets refer to hosts by name, so a CMDB upload updates the CI with the same name (ignoring case), including its `ci_id`.
+- **Uploads only add or update.** A CI missing from a later CMDB file is left untouched, so a partial export can't remove real CIs. The trade-off: retired CIs aren't removed automatically.
+- **A CI's dependencies are replaced** by the list in its latest row.
+
+_TODO: more_
 
 ## Data problems
 
-_TODO_
+### CMDB (`cmdb_assets.csv`)
+
+Both tenants export the same format and the data is clean, apart from one real problem:
+
+- **Dependency on a CI that doesn't exist.** In both tenants two CIs depend on `srv-db99`, which isn't in that tenant's CMDB (tenant-a: `mq-broker01`, `net-sw02`; tenant-b: `mq-broker01`, `net-sw03`). The dependency is kept with no target CI and the row is flagged; if a later upload adds `srv-db99`, the link is completed automatically.
+
+Rules for problems a future export could have (none occur in today's files):
+
+| Problem | Handling |
+|---|---|
+| Not UTF-8, or a required column missing | Whole file rejected (422), nothing stored |
+| Wrong number of values in a row; missing `ci_id` or `name` | Row rejected |
+| Same name twice in one file | Later row rejected |
+| `ci_id` or `fqdn` already belongs to another CI | Row rejected |
+| Empty fqdn / type / environment / service / owner_team | Stored as empty, row flagged |
+| fqdn whose host isn't the CI name; `ci_id` changed for a known CI | Stored, row flagged |
+| A CI depending on itself, or on the same target twice | Skipped, row flagged |
+| Different case or surrounding spaces (`Partner API` vs ` partner api`) | Trimmed; treated as the same everywhere (enforced by case-insensitive unique indexes) |
+
+A rejected row keeps only its raw record; nothing else from it is stored.
 
 ## How I verified correctness
 
