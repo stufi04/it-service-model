@@ -1,0 +1,9 @@
+.git
+.github
+.idea
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+.env
+.DS_Store
