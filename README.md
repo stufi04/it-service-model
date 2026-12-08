@@ -38,6 +38,22 @@ uv run uvicorn app.main:app --reload
 
 Reset the database: `docker compose down -v`.
 
+### Code structure
+
+Requests flow through three layers, and each layer only calls the one below it:
+
+```
+app/
+  api/           HTTP: request/response models (Pydantic), status codes
+  services/      use cases; each opens the transaction it needs
+  repositories/  the only code that queries tables; returns models
+  db/            engine and tenant-scoped transactions
+  models/        typed domain models and enums (dataclasses), shared by all layers
+  ingestion/     one mapper per source system, and the registry that picks it
+```
+
+Queries are plain SQL run with SQLAlchemy Core's `text()` and bound parameters (no ORM, no query builder); repositories turn the rows into models.
+
 ### Migrations
 
 There are two Alembic environments (see `alembic.ini`):
@@ -68,7 +84,17 @@ curl -X POST http://localhost:8000/tenants \
 curl http://localhost:8000/tenants/tenant-a
 ```
 
-_TODO: uploading the files._
+Upload a file. `source_system` says which tool exported it: `cmdb`, `alpha`, `beta` or `legacy`.
+
+```bash
+curl -X POST http://localhost:8000/tenants/tenant-a/upload \
+  -F "source_system=cmdb" \
+  -F "file=@data/tenant-a/cmdb_assets.csv"
+```
+
+The response is the ingestion report: row counts (ok / flagged / rejected) and every row that wasn't ok, with the reason. Uploading the exact same file again returns the existing report (HTTP 200) instead of ingesting it twice.
+
+_Mappers per source are not implemented yet: uploads currently return 501._
 
 ## Architecture
 

@@ -1,8 +1,9 @@
 import pytest
 from sqlalchemy import text
 
-from app import tenants
 from app.migrate import upgrade_all
+from app.models.tenant import schema_name_for
+from app.services import tenants_service
 
 TENANT_A = {"slug": "tenant-a", "name": "Tenant A", "timezone": "Europe/Berlin"}
 TENANT_B = {"slug": "tenant-b", "name": "Tenant B", "timezone": "America/New_York"}
@@ -47,8 +48,8 @@ def _tenant_count(engine):
 
 
 def test_schema_name_is_derived_from_slug():
-    assert tenants.schema_name_for("tenant-a") == "tenant_tenant_a"
-    assert tenants.schema_name_for("acme") == "tenant_acme"
+    assert schema_name_for("tenant-a") == "tenant_tenant_a"
+    assert schema_name_for("acme") == "tenant_acme"
 
 
 def test_create_tenant_returns_tenant_and_location(client, db):
@@ -128,10 +129,10 @@ def test_failed_provisioning_leaves_nothing_behind(db, monkeypatch):
     def broken_migrations(connection, schema_name):
         raise RuntimeError("migration failed")
 
-    monkeypatch.setattr(tenants, "upgrade_tenant_schema", broken_migrations)
+    monkeypatch.setattr(tenants_service, "upgrade_tenant_schema", broken_migrations)
 
-    with pytest.raises(RuntimeError), db.begin() as connection:
-        tenants.create_tenant(connection, **TENANT_A)
+    with pytest.raises(RuntimeError):
+        tenants_service.create_tenant(**TENANT_A)
 
     assert _tenant_count(db) == 0
     assert not _schema_exists(db, "tenant_tenant_a")

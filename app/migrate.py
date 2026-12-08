@@ -11,9 +11,10 @@ from pathlib import Path
 
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import Connection, text
+from sqlalchemy import Connection
 
-from app.db import get_engine
+from app.db.engine import get_engine
+from app.repositories import tenants_repository
 
 logger = logging.getLogger(__name__)
 
@@ -42,11 +43,7 @@ def upgrade_all() -> int:
     upgrade_public()
     engine = get_engine()
     with engine.connect() as connection:
-        schema_names = (
-            connection.execute(text("SELECT schema_name FROM public.tenant ORDER BY id"))
-            .scalars()
-            .all()
-        )
+        schema_names = tenants_repository.list_schema_names(connection)
     for schema_name in schema_names:
         with engine.begin() as connection:
             upgrade_tenant_schema(connection, schema_name)
