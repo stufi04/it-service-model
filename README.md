@@ -24,6 +24,7 @@ Requirements: [uv](https://docs.astral.sh/uv/) (installs Python 3.12 and all dep
 
 ```bash
 uv sync                      # install dependencies into .venv
+docker compose up -d db      # the tests need Postgres (they use a separate <name>_test database)
 uv run pytest                # run the tests
 uv run ruff check .          # lint
 uv run ruff format .         # format
@@ -31,13 +32,43 @@ uv run ruff format .         # format
 # Run the API locally against the Dockerized database
 cp .env.example .env
 docker compose up -d db
-uv run alembic upgrade head
+uv run python -m app.migrate
 uv run uvicorn app.main:app --reload
+```
+
+Reset the database: `docker compose down -v`.
+
+### Migrations
+
+There are two Alembic environments (see `alembic.ini`):
+
+- `migrations/public`: shared tables in the `public` schema (the tenant registry).
+- `migrations/tenant`: the tables inside each tenant's own schema.
+
+`python -m app.migrate` upgrades the public schema and then every tenant schema; it runs on every container start. New migrations:
+
+```bash
+uv run alembic revision -m "describe change"             # public schema
+uv run alembic -n tenant revision -m "describe change"   # tenant schemas
 ```
 
 ## How to try it
 
-_TODO: example requests (create tenants, upload all files)._
+Create a tenant. This registers it and creates its own Postgres schema with all service model tables:
+
+```bash
+curl -X POST http://localhost:8000/tenants \
+  -H "Content-Type: application/json" \
+  -d '{"slug": "tenant-a", "name": "Tenant A", "timezone": "Europe/Berlin"}'
+
+curl -X POST http://localhost:8000/tenants \
+  -H "Content-Type: application/json" \
+  -d '{"slug": "tenant-b", "name": "Tenant B", "timezone": "America/New_York"}'
+
+curl http://localhost:8000/tenants/tenant-a
+```
+
+_TODO: uploading the files._
 
 ## Architecture
 

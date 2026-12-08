@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api import tenants
 from app.db import get_engine
 
 app = FastAPI(
@@ -10,6 +11,7 @@ app = FastAPI(
     description="Builds a per-tenant service model from customer exports.",
     version="0.1.0",
 )
+app.include_router(tenants.router)
 
 
 @app.get("/health", tags=["ops"])

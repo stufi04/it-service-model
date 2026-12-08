@@ -12,6 +12,7 @@ dependencies = [
     "sqlalchemy>=2.0",          # Core only (engine/connections); required by Alembic
     "psycopg[binary]>=3.2",
     "alembic>=1.14",
+    "tzdata>=2026.6",           # IANA time zones for zoneinfo, independent of the OS
 ]
 
 [dependency-groups]
