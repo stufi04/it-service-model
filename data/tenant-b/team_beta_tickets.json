@@ -1,0 +1,1669 @@
+{
+  "exportedAt": "2026-11-02T06:00:00Z",
+  "source": "beta-tracker",
+  "tickets": [
+    {
+      "ticketId": "BT-2001",
+      "createdEpochMs": 1789788937000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db04.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db04",
+      "details": "Replication lag on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1790014897000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2002",
+      "createdEpochMs": 1788613468000,
+      "severity": 2,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db10",
+      "details": "Replication lag on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2003",
+      "createdEpochMs": 1784233419000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db04.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db04",
+      "details": "High CPU on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1784254479000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2004",
+      "createdEpochMs": 1784556320000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "NET-SW07.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "unknown-host22.example.test"
+        }
+      ],
+      "title": "High latency through net-sw07",
+      "details": "High latency through net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2005",
+      "createdEpochMs": 1785191306000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB04.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db04",
+      "details": "Replication lag on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1785322526000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2006",
+      "createdEpochMs": 1786911276000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "net-sw03.int.bravo-example.test"
+        }
+      ],
+      "title": "High latency through net-sw03",
+      "details": "High latency through net-sw03. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2007",
+      "createdEpochMs": 1787737506000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High latency through net-sw02",
+      "details": "High latency through net-sw02. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1787907426000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2008",
+      "createdEpochMs": 1791890089000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw07.int.bravo-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw07",
+      "details": "Interface flapping on net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1791918109000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2009",
+      "createdEpochMs": 1790093334000,
+      "severity": 2,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db07.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db07",
+      "details": "Connection pool exhausted on srv-db07. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2010",
+      "createdEpochMs": 1771556707000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB10.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Scheduled job not running on app-web10",
+      "details": "Scheduled job not running on app-web10. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1771596007000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2011",
+      "createdEpochMs": 1783689995000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db04.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db04",
+      "details": "High CPU on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1783944455000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2012",
+      "createdEpochMs": 1792484107000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Login failures on Reporting Suite",
+      "details": "Login failures on Reporting Suite. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1792498927000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2013",
+      "createdEpochMs": 1774982968000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web09.int.bravo-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Reporting Suite",
+      "details": "HTTP 500 errors on Reporting Suite. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1775188528000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2014",
+      "createdEpochMs": 1782120733000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "High latency through net-sw05",
+      "details": "High latency through net-sw05. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1782135253000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2015",
+      "createdEpochMs": 1782766466000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web01.int.bravo-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web01",
+      "details": "Scheduled job not running on app-web01. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1782815366000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2016",
+      "createdEpochMs": 1777999812000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "SRV-DB02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db02",
+      "details": "Connection pool exhausted on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2017",
+      "createdEpochMs": 1785897714000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "app-web14.int.bravo-example.test"
+        }
+      ],
+      "title": "Slow response times on Reporting Suite",
+      "details": "Slow response times on Reporting Suite. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2018",
+      "createdEpochMs": 1768338113000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB06.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Backup job failed on srv-db06",
+      "details": "Backup job failed on srv-db06. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1768445873000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2019",
+      "createdEpochMs": 1780857547000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db06.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw07.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db06",
+      "details": "Replication lag on srv-db06. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1781027587000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2020",
+      "createdEpochMs": 1789376232000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db12.int.bravo-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db12",
+      "details": "Backup job failed on srv-db12. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1789578252000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2021",
+      "createdEpochMs": 1776428459000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB12.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "net-sw03.int.bravo-example.test"
+        }
+      ],
+      "title": "Login failures on Reporting Suite",
+      "details": "Login failures on Reporting Suite. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1776551939000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2022",
+      "createdEpochMs": 1770588788000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB07.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High CPU on srv-db07",
+      "details": "High CPU on srv-db07. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1770702428000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2023",
+      "createdEpochMs": 1773002032000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw06.int.bravo-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw06",
+      "details": "Interface flapping on net-sw06. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1773079312000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2024",
+      "createdEpochMs": 1785130380000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db02.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw02.int.bravo-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db02",
+      "details": "Disk space low on srv-db02. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1785167640000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2025",
+      "createdEpochMs": 1769273660000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db06.int.bravo-example.test"
+        },
+        {
+          "ciName": "NET-SW07.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db06",
+      "details": "Connection pool exhausted on srv-db06. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1769407520000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2026",
+      "createdEpochMs": 1773084399000,
+      "severity": 2,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "stor-nas01.int.bravo-example.test"
+        }
+      ],
+      "title": "Snapshot failed on stor-nas01",
+      "details": "Snapshot failed on stor-nas01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2027",
+      "createdEpochMs": 1781975768000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Slow response times on Reporting Suite",
+      "details": "Slow response times on Reporting Suite. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1782124568000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2028",
+      "createdEpochMs": 1790386459000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker06.int.bravo-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker06",
+      "details": "Queue backlog growing on mq-broker06. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1790422819000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2029",
+      "createdEpochMs": 1791424456000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.int.bravo-example.test"
+        }
+      ],
+      "title": "Login failures on Monitoring Platform",
+      "details": "Login failures on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1791481876000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2030",
+      "createdEpochMs": 1787965419000,
+      "severity": 2,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "SRV-DB09.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db09",
+      "details": "Disk space low on srv-db09. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2031",
+      "createdEpochMs": 1784763515000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db11.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw08.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db11",
+      "details": "High CPU on srv-db11. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1785001175000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2032",
+      "createdEpochMs": 1789557888000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER04.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker04",
+      "details": "Queue backlog growing on mq-broker04. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1789700148000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2033",
+      "createdEpochMs": 1789010315000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker01.int.bravo-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker01",
+      "details": "Queue backlog growing on mq-broker01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1789247975000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2034",
+      "createdEpochMs": 1769674532000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB10.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db10",
+      "details": "Connection pool exhausted on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1769823872000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2035",
+      "createdEpochMs": 1786981342000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER01.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker01",
+      "details": "Broker unreachable: mq-broker01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1787138902000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2036",
+      "createdEpochMs": 1785100501000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web05.int.bravo-example.test"
+        },
+        {
+          "ciName": "srv-db03.int.bravo-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web05",
+      "details": "Memory leak on app-web05. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2037",
+      "createdEpochMs": 1791578849000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW08.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw08",
+      "details": "VPN tunnel down via net-sw08. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1791709349000,
+      "resolutionNote": "IPsec SA renegotiated, keepalive tuned"
+    },
+    {
+      "ticketId": "BT-2038",
+      "createdEpochMs": 1770812272000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB04.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "stor-nas03.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db04",
+      "details": "Connection pool exhausted on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1770921532000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2039",
+      "createdEpochMs": 1777710060000,
+      "severity": 1,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db14.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db14",
+      "details": "Connection pool exhausted on srv-db14. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2040",
+      "createdEpochMs": 1773070104000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db10",
+      "details": "Replication lag on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1773213264000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2041",
+      "createdEpochMs": 1774089186000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web03.int.bravo-example.test"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1774253286000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2042",
+      "createdEpochMs": 1778408728000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db01.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db01",
+      "details": "Replication lag on srv-db01. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1778601808000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2043",
+      "createdEpochMs": 1770550616000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db09.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db09",
+      "details": "Connection pool exhausted on srv-db09. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1770610316000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2044",
+      "createdEpochMs": 1778860229000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db05.int.bravo-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db05",
+      "details": "Backup job failed on srv-db05. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1778913689000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2045",
+      "createdEpochMs": 1782964409000,
+      "severity": 2,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "APP-WEB15.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "srv-db02.int.bravo-example.test"
+        }
+      ],
+      "title": "Slow response times on Data Warehouse",
+      "details": "Slow response times on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2046",
+      "createdEpochMs": 1780220071000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web06.int.bravo-example.test"
+        },
+        {
+          "ciName": "srv-db14.int.bravo-example.test"
+        }
+      ],
+      "title": "Login failures on Payments Gateway",
+      "details": "Login failures on Payments Gateway. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1780349671000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2047",
+      "createdEpochMs": 1787294967000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "net-sw07.int.bravo-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw07",
+      "details": "Packet loss on net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2048",
+      "createdEpochMs": 1774244567000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db09.int.bravo-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db09",
+      "details": "Backup job failed on srv-db09. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1774374887000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2049",
+      "createdEpochMs": 1790653195000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER09.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker09",
+      "details": "Queue backlog growing on mq-broker09. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1790713615000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2050",
+      "createdEpochMs": 1779884598000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB14.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "HTTP 500 errors on Reporting Suite",
+      "details": "HTTP 500 errors on Reporting Suite. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1780024938000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2051",
+      "createdEpochMs": 1783912072000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "NET-SW01.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High latency through net-sw01",
+      "details": "High latency through net-sw01. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2052",
+      "createdEpochMs": 1772213427000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.int.bravo-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Monitoring Platform",
+      "details": "HTTP 500 errors on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1772233287000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2053",
+      "createdEpochMs": 1777410306000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER06.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker06",
+      "details": "Queue backlog growing on mq-broker06. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1777645806000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2054",
+      "createdEpochMs": 1775809251000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db14.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db14",
+      "details": "Replication lag on srv-db14. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2055",
+      "createdEpochMs": 1777251633000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "stor-nas04.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw06.int.bravo-example.test"
+        }
+      ],
+      "title": "Snapshot failed on stor-nas04",
+      "details": "Snapshot failed on stor-nas04. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1777352133000,
+      "resolutionNote": "Snapshot schedule fixed"
+    },
+    {
+      "ticketId": "BT-2056",
+      "createdEpochMs": 1777133232000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw07.int.bravo-example.test"
+        }
+      ],
+      "title": "High latency through net-sw07",
+      "details": "High latency through net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1777169052000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2057",
+      "createdEpochMs": 1771423072000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker07.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker07",
+      "details": "Broker unreachable: mq-broker07. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1771663192000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2058",
+      "createdEpochMs": 1786091947000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW04.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw04",
+      "details": "VPN tunnel down via net-sw04. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1786275127000,
+      "resolutionNote": "IPsec SA renegotiated, keepalive tuned"
+    },
+    {
+      "ticketId": "BT-2059",
+      "createdEpochMs": 1774392744000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB07.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Backup job failed on srv-db07",
+      "details": "Backup job failed on srv-db07. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1774405824000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2060",
+      "createdEpochMs": 1771803196000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web15.int.bravo-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Data Warehouse",
+      "details": "HTTP 500 errors on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1771968016000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2061",
+      "createdEpochMs": 1778902968000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web09.int.bravo-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web09",
+      "details": "Scheduled job not running on app-web09. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1779034848000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2062",
+      "createdEpochMs": 1785680497000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker04.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw04.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker04",
+      "details": "Broker unreachable: mq-broker04. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1785706477000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2063",
+      "createdEpochMs": 1772944958000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db09.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db09",
+      "details": "Replication lag on srv-db09. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1773087518000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2064",
+      "createdEpochMs": 1783850732000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db07.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db07",
+      "details": "High CPU on srv-db07. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1784032112000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2065",
+      "createdEpochMs": 1775786210000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db10",
+      "details": "Disk space low on srv-db10. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1775843870000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2066",
+      "createdEpochMs": 1776140896000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER09.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker09",
+      "details": "Broker unreachable: mq-broker09. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1776163636000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2067",
+      "createdEpochMs": 1786923960000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db09.int.bravo-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db09",
+      "details": "Disk space low on srv-db09. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1787083800000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2068",
+      "createdEpochMs": 1775132599000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB09.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High CPU on srv-db09",
+      "details": "High CPU on srv-db09. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1775325319000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2069",
+      "createdEpochMs": 1771711383000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db11.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db11",
+      "details": "Connection pool exhausted on srv-db11. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1771829043000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2070",
+      "createdEpochMs": 1769951290000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "STOR-NAS03.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Volume read-only on stor-nas03",
+      "details": "Volume read-only on stor-nas03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1770100690000,
+      "resolutionNote": "Filesystem check executed, volume remounted"
+    },
+    {
+      "ticketId": "BT-2071",
+      "createdEpochMs": 1783404290000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw02.int.bravo-example.test"
+        }
+      ],
+      "title": "High latency through net-sw02",
+      "details": "High latency through net-sw02. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1783536770000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2072",
+      "createdEpochMs": 1768364084000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker03.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker03",
+      "details": "Broker unreachable: mq-broker03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1768380584000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2073",
+      "createdEpochMs": 1780361297000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW04.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw04",
+      "details": "VPN tunnel down via net-sw04. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1780381577000,
+      "resolutionNote": "IPsec SA renegotiated, keepalive tuned"
+    },
+    {
+      "ticketId": "BT-2074",
+      "createdEpochMs": 1771008944000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER05.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker05",
+      "details": "Broker unreachable: mq-broker05. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1771100384000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2075",
+      "createdEpochMs": 1771429191000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB03.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Backup job failed on srv-db03",
+      "details": "Backup job failed on srv-db03. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1771503831000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2076",
+      "createdEpochMs": 1783907890000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Interface flapping on net-sw02",
+      "details": "Interface flapping on net-sw02. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1784054830000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2077",
+      "createdEpochMs": 1793171591000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db03.int.bravo-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db03",
+      "details": "Disk space low on srv-db03. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2078",
+      "createdEpochMs": 1781501833000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "mq-broker02.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker02",
+      "details": "Broker unreachable: mq-broker02. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2079",
+      "createdEpochMs": 1783962860000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Replication lag on srv-db02",
+      "details": "Replication lag on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1784118920000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2080",
+      "createdEpochMs": 1770164342000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER01.INT.BRAVO-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "net-sw01.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker01",
+      "details": "Broker unreachable: mq-broker01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1770376322000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2081",
+      "createdEpochMs": 1770238918000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db07.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db07",
+      "details": "Connection pool exhausted on srv-db07. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1770357418000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2082",
+      "createdEpochMs": 1769493752000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw07.int.bravo-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw07",
+      "details": "Packet loss on net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1769706692000,
+      "resolutionNote": "Faulty uplink cable replaced"
+    },
+    {
+      "ticketId": "BT-2083",
+      "createdEpochMs": 1781016462000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db10",
+      "details": "High CPU on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1781265042000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2084",
+      "createdEpochMs": 1771110100000,
+      "severity": 2,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "net-sw02.int.bravo-example.test"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw02",
+      "details": "VPN tunnel down via net-sw02. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2085",
+      "createdEpochMs": 1767267647000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw01.int.bravo-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw01",
+      "details": "Packet loss on net-sw01. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1767487487000,
+      "resolutionNote": "Faulty uplink cable replaced"
+    },
+    {
+      "ticketId": "BT-2086",
+      "createdEpochMs": 1788619617000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB02.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db02",
+      "details": "Connection pool exhausted on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1788769137000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2087",
+      "createdEpochMs": 1791131660000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db02.int.bravo-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db02",
+      "details": "High CPU on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1791356900000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2088",
+      "createdEpochMs": 1775142134000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw01.int.bravo-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw01",
+      "details": "Interface flapping on net-sw01. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1775399594000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2089",
+      "createdEpochMs": 1786520359000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "mq-broker02.int.bravo-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker02",
+      "details": "Broker unreachable: mq-broker02. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2090",
+      "createdEpochMs": 1786858347000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web13.int.bravo-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web13",
+      "details": "Scheduled job not running on app-web13. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1786874487000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2091",
+      "createdEpochMs": 1773085651000,
+      "severity": 2,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER03.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker03",
+      "details": "Queue backlog growing on mq-broker03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2092",
+      "createdEpochMs": 1780920086000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db05.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db05",
+      "details": "Connection pool exhausted on srv-db05. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1781061326000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2093",
+      "createdEpochMs": 1788900182000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "mq-broker08.int.bravo-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker08",
+      "details": "Queue backlog growing on mq-broker08. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2094",
+      "createdEpochMs": 1791725651000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.int.bravo-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web05",
+      "details": "Memory leak on app-web05. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1791775871000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2095",
+      "createdEpochMs": 1769042821000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db10",
+      "details": "Connection pool exhausted on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2096",
+      "createdEpochMs": 1779447495000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB06.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Login failures on Payments Gateway",
+      "details": "Login failures on Payments Gateway. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1779496515000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2097",
+      "createdEpochMs": 1781267580000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER06.INT.BRAVO-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker06",
+      "details": "Queue backlog growing on mq-broker06. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1781372460000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2098",
+      "createdEpochMs": 1777895022000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.int.bravo-example.test"
+        },
+        {
+          "ciName": "srv-db14.int.bravo-example.test"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1777934142000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2099",
+      "createdEpochMs": 1780486308000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db12.int.bravo-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db12",
+      "details": "Replication lag on srv-db12. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1780724388000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2100",
+      "createdEpochMs": 1779362352000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db10.int.bravo-example.test"
+        },
+        {
+          "ciName": "net-sw05.int.bravo-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db10",
+      "details": "Backup job failed on srv-db10. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1779573852000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    }
+  ]
+}

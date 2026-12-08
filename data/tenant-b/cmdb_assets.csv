@@ -1,0 +1,51 @@
+ci_id,name,fqdn,type,environment,service,owner_team,depends_on
+CI-0001,srv-db01,srv-db01.int.bravo-example.test,database,prod,Customer Portal,db-team,stor-nas04
+CI-0002,srv-db02,srv-db02.int.bravo-example.test,database,prod,Payments Gateway,db-team,net-sw02;stor-nas02
+CI-0003,app-web01,app-web01.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,mq-broker06;net-sw08;srv-db10;srv-db11
+CI-0004,app-web02,app-web02.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,mq-broker08;srv-db03;srv-db10
+CI-0005,net-sw01,net-sw01.int.bravo-example.test,network,prod,Remote Access VPN,network-ops,
+CI-0006,mq-broker01,mq-broker01.int.bravo-example.test,message_queue,staging,Monitoring Platform,platform,net-sw01;srv-db99
+CI-0007,srv-db03,srv-db03.int.bravo-example.test,database,prod,Monitoring Platform,db-team,stor-nas04
+CI-0008,app-web03,app-web03.int.bravo-example.test,app_server,prod,Monitoring Platform,app-support,net-sw06;srv-db04;srv-db08
+CI-0009,app-web04,app-web04.int.bravo-example.test,app_server,staging,Payments Gateway,app-support,mq-broker07;srv-db05;srv-db12
+CI-0010,stor-nas01,stor-nas01.int.bravo-example.test,storage,dev,Data Warehouse,platform,net-sw06
+CI-0011,srv-db04,srv-db04.int.bravo-example.test,database,prod,Monitoring Platform,db-team,net-sw05;stor-nas03
+CI-0012,mq-broker02,mq-broker02.int.bravo-example.test,message_queue,prod,Monitoring Platform,platform,
+CI-0013,srv-db05,srv-db05.int.bravo-example.test,database,staging,Data Warehouse,db-team,stor-nas04
+CI-0014,app-web05,app-web05.int.bravo-example.test,app_server,prod,Monitoring Platform,app-support,net-sw07;srv-db03;srv-db14
+CI-0015,mq-broker03,mq-broker03.int.bravo-example.test,message_queue,prod,Customer Portal,platform,net-sw02
+CI-0016,net-sw02,net-sw02.int.bravo-example.test,network,dev,Remote Access VPN,network-ops,
+CI-0017,mq-broker04,mq-broker04.int.bravo-example.test,message_queue,prod,Payments Gateway,platform,net-sw04
+CI-0018,net-sw03,net-sw03.int.bravo-example.test,network,prod,Data Warehouse,network-ops,srv-db99
+CI-0019,srv-db06,srv-db06.int.bravo-example.test,database,staging,Remote Access VPN,db-team,net-sw07
+CI-0020,stor-nas02,stor-nas02.int.bravo-example.test,storage,staging,Remote Access VPN,platform,net-sw01
+CI-0021,app-web06,app-web06.int.bravo-example.test,app_server,prod,Payments Gateway,app-support,net-sw06;srv-db09;srv-db14
+CI-0022,srv-db07,srv-db07.int.bravo-example.test,database,prod,Payments Gateway,db-team,
+CI-0023,srv-db08,srv-db08.int.bravo-example.test,database,staging,Reporting Suite,db-team,net-sw01;stor-nas01
+CI-0024,stor-nas03,stor-nas03.int.bravo-example.test,storage,prod,Payments Gateway,platform,
+CI-0025,app-web07,app-web07.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,mq-broker02;srv-db02;srv-db14
+CI-0026,mq-broker05,mq-broker05.int.bravo-example.test,message_queue,prod,Customer Portal,platform,net-sw05
+CI-0027,net-sw04,net-sw04.int.bravo-example.test,network,dev,Remote Access VPN,network-ops,
+CI-0028,mq-broker06,mq-broker06.int.bravo-example.test,message_queue,staging,Monitoring Platform,platform,
+CI-0029,app-web08,app-web08.int.bravo-example.test,app_server,staging,Remote Access VPN,app-support,srv-db07;srv-db10
+CI-0030,net-sw05,net-sw05.int.bravo-example.test,network,staging,Shared Infrastructure,network-ops,
+CI-0031,app-web09,app-web09.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,srv-db06;srv-db14
+CI-0032,srv-db09,srv-db09.int.bravo-example.test,database,prod,Payments Gateway,db-team,
+CI-0033,mq-broker07,mq-broker07.int.bravo-example.test,message_queue,prod,Reporting Suite,platform,
+CI-0034,srv-db10,srv-db10.int.bravo-example.test,database,prod,Payments Gateway,db-team,net-sw05
+CI-0035,net-sw06,net-sw06.int.bravo-example.test,network,prod,Data Warehouse,network-ops,
+CI-0036,mq-broker08,mq-broker08.int.bravo-example.test,message_queue,prod,Reporting Suite,platform,net-sw04
+CI-0037,app-web10,app-web10.int.bravo-example.test,app_server,prod,Customer Portal,app-support,net-sw01;srv-db01;srv-db02
+CI-0038,srv-db11,srv-db11.int.bravo-example.test,database,prod,Payments Gateway,db-team,net-sw08
+CI-0039,net-sw07,net-sw07.int.bravo-example.test,network,dev,Customer Portal,network-ops,
+CI-0040,net-sw08,net-sw08.int.bravo-example.test,network,prod,Data Warehouse,network-ops,
+CI-0041,srv-db12,srv-db12.int.bravo-example.test,database,prod,Monitoring Platform,db-team,
+CI-0042,srv-db13,srv-db13.int.bravo-example.test,database,staging,Data Warehouse,db-team,stor-nas03
+CI-0043,app-web11,app-web11.int.bravo-example.test,app_server,prod,Payments Gateway,app-support,net-sw04;srv-db03;srv-db06
+CI-0044,srv-db14,srv-db14.int.bravo-example.test,database,prod,Reporting Suite,db-team,
+CI-0045,mq-broker09,mq-broker09.int.bravo-example.test,message_queue,prod,Customer Portal,platform,net-sw01
+CI-0046,app-web12,app-web12.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,net-sw03;srv-db05;srv-db08
+CI-0047,app-web13,app-web13.int.bravo-example.test,app_server,staging,Payments Gateway,app-support,srv-db04;srv-db14
+CI-0048,app-web14,app-web14.int.bravo-example.test,app_server,prod,Reporting Suite,app-support,mq-broker04;srv-db01;srv-db08
+CI-0049,app-web15,app-web15.int.bravo-example.test,app_server,prod,Data Warehouse,app-support,mq-broker03;srv-db02;srv-db09
+CI-0050,stor-nas04,stor-nas04.int.bravo-example.test,storage,staging,Remote Access VPN,platform,net-sw06

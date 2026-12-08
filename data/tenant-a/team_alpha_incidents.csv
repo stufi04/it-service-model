@@ -1,0 +1,151 @@
+incident_id,opened_at,priority,status,host,service,summary,resolution,assignment_group,resolved_at
+INC-1001,2026-08-24 03:07:53,P3,Closed,srv-db12,Order Management,High CPU on srv-db12,"Long-running query killed, index added",db-team,2026-08-24 09:17:53
+INC-1002,2026-02-17 09:28:43,P3,Closed,srv-db22,reporting,Backup job failed on srv-db22,"Backup target remounted, job re-run",db-team,2026-02-17 18:37:43
+INC-1003,2026-04-15 15:15:15,P2,Resolved,app-web23,Reporting Suite,Login failures on Reporting Suite,Expired certificate renewed,app-support,2026-04-17 13:47:15
+INC-1004,2026-07-23 23:11:05,P3,In Progress,net-sw08,Monitoring Platform,High latency through net-sw08,,service-desk,
+INC-1005,2026-01-14 21:02:51,P2,Resolved,srv-db03,Partner API,High CPU on srv-db03,"Long-running query killed, index added",db-team,2026-01-16 11:59:51
+INC-1006,2026-02-10 18:36:13,P3,Closed,net-sw05,Corporate Email,High latency through net-sw05,QoS policy corrected,network-ops,2026-02-13 16:27:13
+INC-1007,2026-06-19 17:02:51,P1,Closed,srv-db17,partner-api,Backup job failed on srv-db17,"Backup target remounted, job re-run",service-desk,2026-06-20 15:00:51
+INC-1008,2026-07-25 18:24:25,P0,Closed,app-web16,Partner API,Slow response times on Partner API,"Cache warmed, extra instance added",service-desk,2026-07-26 13:11:25
+INC-1009,2026-03-17 15:35:50,P2,Closed,net-sw03,Data Warehouse,VPN tunnel down via net-sw03,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-03-18 04:58:50
+INC-1010,2026-04-11 20:41:31,P3,Resolved,srv-db19,Monitoring Platform,High CPU on srv-db19,"Long-running query killed, index added",db-team,2026-04-14 06:24:31
+INC-1011,2026-09-01 23:18:58,P3,Open,stor-nas01,Corporate Email,Snapshot failed on stor-nas01,,platform,
+INC-1012,2026-02-14 20:42:05,P4,Closed,app-web23,Reporting Suite,Memory leak on app-web23,"Service restarted, heap limit adjusted",app-support,2026-02-16 19:45:05
+INC-1013,2026-07-07 07:15:05,P2,Open,stor-nas01,Corporate Email,Volume read-only on stor-nas01,,platform,
+INC-1014,2026-02-26 22:59:23,P2,In Progress,mq-broker02,Monitoring Platform,Broker unreachable: mq-broker02,,platform,
+INC-1015,2026-08-14 05:55:47,P1,Closed,app-web11,Reporting Suite,HTTP 500 errors on Reporting Suite,Faulty release rolled back,app-support,2026-08-16 21:10:47
+INC-1016,2026-07-20 04:49:26,P3,Resolved,srv-db09,Reporting Suite,Connection pool exhausted on srv-db09,"Pool size increased, leaking client fixed",db-team,2026-07-22 07:55:26
+INC-1017,2026-06-26 09:07:47,P3,Resolved,app-web06,Corporate Email,Login failures on Corporate Email,Expired certificate renewed,app-support,2026-06-27 11:55:47
+INC-1018,2026-05-06 19:04:19,P4,Closed,mq-broker03,Monitoring Platform,Queue backlog growing on mq-broker03,Stuck consumer restarted,platform,2026-05-09 02:27:19
+INC-1019,2026-10-24 04:02:03,P2,Closed,srv-db13,Monitoring Platform,Disk space low on srv-db13,"Old WAL/archive files purged, volume extended",db-team,2026-10-25 02:03:03
+INC-1020,2026-07-29 08:40:07,P4,Closed,net-sw08,Monitoring Platform,VPN tunnel down via net-sw08,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-07-30 09:37:07
+INC-1021,2026-04-28 05:56:56,P3,Open,net-sw01,Shared Infrastructure,VPN tunnel down via net-sw01,,network-ops,
+INC-1022,2026-04-01 05:23:45,P2,Closed,net-sw05,Corporate Email,Packet loss on net-sw05,Faulty uplink cable replaced,network-ops,2026-04-02 22:21:45
+INC-1023,2026-07-27 02:39:45,P1,Closed,mq-broker02,Monitoring Platform,Queue backlog growing on mq-broker02,Stuck consumer restarted,platform,2026-07-29 22:45:45
+INC-1024,2026-08-12 08:34:44,P1,Closed,net-sw06,Warehouse Scanning,High latency through net-sw06,QoS policy corrected,network-ops,2026-08-13 17:05:44
+INC-1025,2026-09-09 17:53:13,P3,Open,app-web02,Monitoring Platform,Slow response times on Monitoring Platform,,service-desk,
+INC-1026,2026-07-17 07:13:12,P3,Closed,app-web17,Data Warehouse,Scheduled job not running on app-web17,Scheduler re-enabled after patch,app-support,2026-07-17 20:59:12
+INC-1027,2026-05-31 03:43:25,P4,In Progress,net-sw01,Shared Infrastructure,Packet loss on net-sw01,,network-ops,
+INC-1028,2026-08-26 10:31:55,P3,Resolved,srv-db11,Order Management,Backup job failed on srv-db11,"Backup target remounted, job re-run",db-team,2026-08-29 06:12:55
+INC-1029,2026-05-23 01:24:32,P3,Resolved,srv-db14,Reporting Suite,Disk space low on srv-db14,"Old WAL/archive files purged, volume extended",db-team,2026-05-24 14:23:32
+INC-1030,2026-01-11 11:21:56,P1,Resolved,srv-db18,Corporate Email,Disk space low on srv-db18,"Old WAL/archive files purged, volume extended",db-team,2026-01-11 17:21:56
+INC-1031,2026-01-21 13:03:07,P4,Closed,srv-db16,Monitoring Platform,Connection pool exhausted on srv-db16,"Pool size increased, leaking client fixed",db-team,2026-01-21 20:03:07
+INC-1032,2026-03-28 22:04:53,P3,Resolved,net-sw03,Data Warehouse,Packet loss on net-sw03,Faulty uplink cable replaced,network-ops,2026-03-30 08:30:53
+INC-1033,2026-02-26 02:34:30,P4,Closed,srv-db22,Reporting Suite,Connection pool exhausted on srv-db22,"Pool size increased, leaking client fixed",db-team,2026-02-26 18:26:30
+INC-1034,2026-05-19 14:39:27,P3,In Progress,app-web07,Monitoring Platform,HTTP 500 errors on Monitoring Platform,,app-support,
+INC-1035,2026-04-12 21:13:23,P3,Closed,srv-db09,Reporting Suite,Backup job failed on srv-db09,"Backup target remounted, job re-run",db-team,2026-04-14 23:05:23
+INC-1036,2026-10-13 06:01:46,P2,Resolved,srv-db03,Partner API,Disk space low on srv-db03,"Old WAL/archive files purged, volume extended",db-team,2026-10-16 02:51:46
+INC-1037,2026-04-17 18:54:15,P2,Closed,net-sw05,Corporate Email,VPN tunnel down via net-sw05,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-04-18 21:00:15
+INC-1038,2026-07-15 02:22:06,P4,Closed,stor-nas01,Corporate Email,Volume read-only on stor-nas01,"Filesystem check executed, volume remounted",platform,2026-07-15 07:55:06
+INC-1039,2026-01-11 11:45:42,P3,In Progress,app-web10,Monitoring Platform,Login failures on Monitoring Platform,,app-support,
+INC-1040,2026-08-02 22:13:50,P2,Closed,mq-broker01,dwh,Queue backlog growing on mq-broker01,Stuck consumer restarted,platform,2026-08-05 16:28:50
+INC-1041,2026-10-17 08:17:20,P2,Closed,srv-db05,monitoring,Connection pool exhausted on srv-db05,"Pool size increased, leaking client fixed",db-team,2026-10-18 00:48:20
+INC-1042,2026-06-22 15:32:10,P3,Resolved,net-sw07,reporting,Interface flapping on net-sw07,Port speed fixed to 1G full duplex,network-ops,2026-06-23 12:16:10
+INC-1043,2026-04-24 01:15:03,P3,Closed,srv-db14,reporting,Disk space low on srv-db14,"Old WAL/archive files purged, volume extended",db-team,2026-04-25 02:31:03
+INC-1044,2026-05-06 23:19:49,P2,Open,app-web03,Data Warehouse,Login failures on Data Warehouse,,app-support,
+INC-1045,2026-04-27 03:40:35,P4,Open,srv-db16,monitoring,Connection pool exhausted on srv-db16,,service-desk,
+INC-1046,2026-09-28 00:50:53,P2,Closed,srv-db14,Reporting Suite,High CPU on srv-db14,"Long-running query killed, index added",db-team,2026-09-29 21:46:53
+INC-1047,2026-05-23 09:02:37,P4,Resolved,srv-db06,Data Warehouse,Disk space low on srv-db06,"Old WAL/archive files purged, volume extended",service-desk,2026-05-25 21:24:37
+INC-1048,2026-06-20 04:23:16,P3,Closed,srv-db16,Monitoring Platform,Disk space low on srv-db16,"Old WAL/archive files purged, volume extended",db-team,2026-06-22 19:07:16
+INC-1049,2026-04-07 12:22:20,P2,Closed,srv-db24,Monitoring Platform,Backup job failed on srv-db24,"Backup target remounted, job re-run",db-team,2026-04-07 15:49:20
+INC-1050,2026-10-15 00:25:03,P3,Closed,app-web13,Reporting Suite,Slow response times on Reporting Suite,"Cache warmed, extra instance added",app-support,2026-10-15 21:43:03
+INC-1051,2026-10-22 19:54:07,P3,Closed,app-web06,Corporate Email,HTTP 500 errors on Corporate Email,Faulty release rolled back,app-support,2026-10-22 23:06:07
+INC-1052,2026-01-09 17:13:33,P3,Closed,mq-broker02,monitoring,Broker unreachable: mq-broker02,"Broker node restarted, cluster rejoined",platform,2026-01-10 02:07:33
+INC-1053,2026-05-10 23:57:46,P2,Closed,app-web16,Partner API,HTTP 500 errors on Partner API,Faulty release rolled back,app-support,2026-05-12 18:57:46
+INC-1054,2026-04-06 09:45:43,P4,Resolved,app-web20,Warehouse Scanning,Login failures on Warehouse Scanning,Expired certificate renewed,app-support,2026-04-09 09:07:43
+INC-1055,2026-05-10 09:28:19,P3,Resolved,srv-db06,Data Warehouse,Disk space low on srv-db06,"Old WAL/archive files purged, volume extended",service-desk,2026-05-10 19:31:19
+INC-1056,2026-01-02 13:03:16,P4,Closed,srv-db07,Partner API,Disk space low on srv-db07,"Old WAL/archive files purged, volume extended",db-team,2026-01-05 04:39:16
+INC-1057,2026-10-03 20:29:06,P1,In Progress,app-web15,Data Warehouse,Memory leak on app-web15,,service-desk,
+INC-1058,2026-09-04 18:20:53,P3,In Progress,app-web09,Data Warehouse,Slow response times on Data Warehouse,,app-support,
+INC-1059,2026-07-03 04:11:03,P3,In Progress,net-sw02,Reporting Suite,Packet loss on net-sw02,,network-ops,
+INC-1060,2026-10-20 13:43:41,P3,Closed,app-web06,Corporate Email,HTTP 500 errors on Corporate Email,Faulty release rolled back,app-support,2026-10-20 18:50:41
+INC-1061,2026-08-17 13:49:34,P2,Closed,srv-db06,Data Warehouse,Replication lag on srv-db06,Replica resynced from primary,service-desk,2026-08-20 11:25:34
+INC-1062,2026-10-22 06:26:52,P4,Closed,net-sw04,Reporting Suite,Interface flapping on net-sw04,Port speed fixed to 1G full duplex,network-ops,2026-10-25 00:03:52
+INC-1063,2026-09-14 11:58:40,P3,Closed,net-sw04,Reporting Suite,VPN tunnel down via net-sw04,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-09-17 06:01:40
+INC-1064,2026-05-30 14:14:29,P4,Closed,app-web07,Monitoring Platform,Slow response times on Monitoring Platform,"Cache warmed, extra instance added",app-support,2026-06-01 03:53:29
+INC-1065,2026-01-05 06:22:56,P4,Closed,srv-db24,Monitoring Platform,Replication lag on srv-db24,Replica resynced from primary,db-team,2026-01-07 19:58:56
+INC-1066,2026-06-11 13:16:58,P2,Resolved,srv-db14,Reporting Suite,Replication lag on srv-db14,Replica resynced from primary,db-team,2026-06-13 00:51:58
+INC-1067,2026-04-14 14:02:44,P3,Open,srv-db03,Partner API,Backup job failed on srv-db03,,db-team,
+INC-1068,2026-02-19 21:54:54,P2,Resolved,app-web07,Monitoring Platform,Slow response times on Monitoring Platform,"Cache warmed, extra instance added",app-support,2026-02-20 11:19:54
+INC-1069,2026-01-08 10:23:06,P4,Resolved,mq-broker01,Data Warehouse,Broker unreachable: mq-broker01,"Broker node restarted, cluster rejoined",platform,2026-01-08 22:58:06
+INC-1070,2026-06-10 12:49:57,P3,In Progress,app-web01,Order Management,Scheduled job not running on app-web01,,app-support,
+INC-1071,2026-01-30 13:36:18,P3,Closed,app-web12,dwh,Login failures on Data Warehouse,Expired certificate renewed,app-support,2026-01-30 22:55:18
+INC-1072,2026-09-20 13:27:33,P3,Closed,app-web03,Data Warehouse,Login failures on Data Warehouse,Expired certificate renewed,app-support,2026-09-21 06:15:33
+INC-1073,2026-04-03 07:27:17,P2,In Progress,app-web13,Reporting Suite,Login failures on Reporting Suite,,service-desk,
+INC-1074,2026-08-28 08:09:30,P2,Closed,app-web21,Reporting Suite,Slow response times on Reporting Suite,"Cache warmed, extra instance added",app-support,2026-08-30 01:01:30
+INC-1075,2026-04-10 16:15:26,P2,Resolved,app-web17,Data Warehouse,HTTP 500 errors on Data Warehouse,Faulty release rolled back,service-desk,2026-04-11 07:22:26
+INC-1076,2026-10-09 04:13:50,P3,Resolved,mq-broker02,monitoring,Broker unreachable: mq-broker02,"Broker node restarted, cluster rejoined",platform,2026-10-11 08:35:50
+INC-1077,2026-09-21 06:34:43,P3,In Progress,app-web03,Data Warehouse,Slow response times on Data Warehouse,,app-support,
+INC-1078,2026-02-09 01:05:43,P2,In Progress,srv-db13,Monitoring Platform,High CPU on srv-db13,,db-team,
+INC-1079,2026-07-18 18:08:06,P2,Resolved,srv-db05,Monitoring Platform,Connection pool exhausted on srv-db05,"Pool size increased, leaking client fixed",db-team,2026-07-19 14:30:06
+INC-1080,2026-08-31 01:01:48,P1,Resolved,srv-db05,monitoring,Connection pool exhausted on srv-db05,"Pool size increased, leaking client fixed",db-team,2026-09-01 20:33:48
+INC-1081,2026-07-25 20:57:09,P1,Resolved,app-web19,Warehouse Scanning,Scheduled job not running on app-web19,Scheduler re-enabled after patch,app-support,2026-07-27 19:50:09
+INC-1082,2026-03-21 14:38:46,P3,Closed,app-web17,Data Warehouse,Login failures on Data Warehouse,Expired certificate renewed,app-support,2026-03-22 04:49:46
+INC-1083,2026-04-27 00:05:05,P3,Resolved,srv-db21,Partner API,Backup job failed on srv-db21,"Backup target remounted, job re-run",db-team,2026-04-29 20:34:05
+INC-1084,2026-10-05 21:52:54,P4,Closed,stor-nas01,Corporate Email,Disk failure reported on stor-nas01,"Disk replaced, RAID rebuilt",platform,2026-10-06 01:40:54
+INC-1085,2026-04-06 01:49:52,P3,Resolved,mq-broker01,Data Warehouse,Queue backlog growing on mq-broker01,Stuck consumer restarted,service-desk,2026-04-07 23:31:52
+INC-1086,2026-06-29 21:47:00,P4,Resolved,stor-nas02,Monitoring Platform,Snapshot failed on stor-nas02,Snapshot schedule fixed,platform,2026-06-30 16:27:00
+INC-1087,2026-10-17 16:37:08,P4,Closed,app-web10,monitoring,Slow response times on Monitoring Platform,"Cache warmed, extra instance added",app-support,2026-10-18 12:40:08
+INC-1088,2026-04-04 14:59:30,P4,Resolved,net-sw08,Monitoring Platform,VPN tunnel down via net-sw08,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-04-05 13:47:30
+INC-1089,2026-01-13 11:27:23,P3,Closed,net-sw01,shared-infrastructure,High latency through net-sw01,QoS policy corrected,network-ops,2026-01-14 06:29:23
+INC-1090,2026-08-28 00:16:03,P3,Closed,srv-db20,wh-scanning,Connection pool exhausted on srv-db20,"Pool size increased, leaking client fixed",db-team,2026-08-28 02:39:03
+INC-1091,2026-05-31 03:18:06,P2,Resolved,app-web05,Monitoring Platform,Scheduled job not running on app-web05,Scheduler re-enabled after patch,app-support,2026-06-02 01:22:06
+INC-1092,2026-01-21 19:24:17,P3,Open,mq-broker02,Monitoring Platform,Broker unreachable: mq-broker02,,platform,
+INC-1093,2026-02-09 20:33:10,P3,Resolved,srv-db11,Order Management,Backup job failed on srv-db11,"Backup target remounted, job re-run",db-team,2026-02-12 04:16:10
+INC-1094,2026-06-18 14:46:05,P2,In Progress,srv-db09,reporting,Connection pool exhausted on srv-db09,,db-team,
+INC-1095,2026-06-13 07:56:53,P4,Resolved,app-web15,Data Warehouse,Login failures on Data Warehouse,Expired certificate renewed,app-support,2026-06-13 15:33:53
+INC-1096,2026-08-21 03:18:18,P3,Closed,app-web14,wh-scanning,Login failures on Warehouse Scanning,Expired certificate renewed,app-support,2026-08-21 12:59:18
+INC-1097,2026-01-21 05:21:09,P3,In Progress,app-web22,Order Management,Login failures on Order Management,,app-support,
+INC-1098,2026-04-02 16:28:53,P4,Closed,app-web19,Warehouse Scanning,Login failures on Warehouse Scanning,Expired certificate renewed,app-support,2026-04-04 18:58:53
+INC-1099,2026-03-28 04:07:56,P3,Resolved,srv-db22,Reporting Suite,Replication lag on srv-db22,Replica resynced from primary,db-team,2026-03-28 21:01:56
+INC-1100,2026-02-18 02:51:43,P4,Closed,mq-broker03,Monitoring Platform,Queue backlog growing on mq-broker03,Stuck consumer restarted,platform,2026-02-20 16:53:43
+INC-1101,2026-05-07 05:01:21,P2,Resolved,app-web12,Data Warehouse,HTTP 500 errors on Data Warehouse,Faulty release rolled back,app-support,2026-05-09 18:37:21
+INC-1102,2026-03-31 17:09:34,P1,Open,srv-db06,Data Warehouse,Backup job failed on srv-db06,,db-team,
+INC-1103,2026-10-29 16:01:16,P4,Resolved,srv-db11,Order Management,Replication lag on srv-db11,Replica resynced from primary,db-team,2026-10-30 20:22:16
+INC-1104,2026-07-03 13:55:24,P1,Closed,net-sw07,Reporting Suite,VPN tunnel down via net-sw07,"IPsec SA renegotiated, keepalive tuned",network-ops,2026-07-04 17:39:24
+INC-1105,2026-09-10 13:30:14,P2,Closed,srv-db23,Warehouse Scanning,High CPU on srv-db23,"Long-running query killed, index added",db-team,2026-09-12 08:23:14
+INC-1106,2026-05-11 03:48:51,P4,Closed,srv-db07,Partner API,Replication lag on srv-db07,Replica resynced from primary,db-team,2026-05-13 16:44:51
+INC-1107,2026-02-16 21:36:38,P4,In Progress,app-web22,Order Management,Memory leak on app-web22,,app-support,
+INC-1108,2026-05-25 18:05:57,P4,Closed,app-web11,Reporting Suite,Memory leak on app-web11,"Service restarted, heap limit adjusted",app-support,2026-05-26 10:03:57
+INC-1109,2026-09-17 03:12:09,P2,In Progress,app-web12,Data Warehouse,Slow response times on Data Warehouse,,app-support,
+INC-1110,2026-07-25 06:05:39,P1,Closed,net-sw01,Shared Infrastructure,High latency through net-sw01,QoS policy corrected,network-ops,2026-07-25 07:12:39
+INC-1111,2026-08-09 21:23:19,P2,Resolved,app-web10,Monitoring Platform,Login failures on Monitoring Platform,Expired certificate renewed,app-support,2026-08-10 23:25:19
+INC-1112,2026-02-28 14:18:14,P4,Open,srv-db02,monitoring,Replication lag on srv-db02,,db-team,
+INC-1113,2026-07-14 05:24:31,P1,Open,app-web13,Reporting Suite,HTTP 500 errors on Reporting Suite,,service-desk,
+INC-1114,2026-01-13 10:49:36,P3,Closed,net-sw03,dwh,High latency through net-sw03,QoS policy corrected,network-ops,2026-01-16 10:03:36
+INC-1115,2026-02-13 13:56:56,P3,Resolved,srv-db14,Reporting Suite,Replication lag on srv-db14,Replica resynced from primary,db-team,2026-02-16 02:14:56
+INC-1116,2026-04-11 22:23:22,P3,Resolved,srv-db18,Corporate Email,Replication lag on srv-db18,Replica resynced from primary,db-team,2026-04-14 18:40:22
+INC-1117,2026-08-11 11:23:40,P3,Closed,srv-db18,Corporate Email,High CPU on srv-db18,"Long-running query killed, index added",db-team,2026-08-13 07:55:40
+INC-1118,2026-07-15 16:57:07,P3,Resolved,srv-db22,reporting,Connection pool exhausted on srv-db22,"Pool size increased, leaking client fixed",db-team,2026-07-15 21:20:07
+INC-1119,2026-10-08 13:27:26,P2,In Progress,app-web16,Partner API,Scheduled job not running on app-web16,,app-support,
+INC-1120,2026-10-25 06:04:17,P3,Open,net-sw03,dwh,VPN tunnel down via net-sw03,,network-ops,
+INC-1121,2026-03-04 02:32:28,P3,Closed,app-web10,Monitoring Platform,Slow response times on Monitoring Platform,"Cache warmed, extra instance added",app-support,2026-03-06 16:45:28
+INC-1122,2026-10-01 09:33:42,P4,Open,srv-db17,partner-api,Replication lag on srv-db17,,db-team,
+INC-1123,2026-10-17 06:12:37,P3,Closed,srv-db03,Partner API,Replication lag on srv-db03,Replica resynced from primary,service-desk,2026-10-17 11:43:37
+INC-1124,2026-06-02 16:17:03,P3,Resolved,app-web05,Monitoring Platform,HTTP 500 errors on Monitoring Platform,Faulty release rolled back,app-support,2026-06-03 02:53:03
+INC-1125,2026-03-31 08:35:01,P2,In Progress,srv-db18,Corporate Email,Backup job failed on srv-db18,,db-team,
+INC-1126,2026-05-22 10:43:01,P3,Closed,mq-broker01,Data Warehouse,Queue backlog growing on mq-broker01,Stuck consumer restarted,platform,2026-05-23 16:41:01
+INC-1127,2026-10-14 11:21:38,P3,Closed,srv-db15,Partner API,High CPU on srv-db15,"Long-running query killed, index added",db-team,2026-10-15 11:43:38
+INC-1128,2026-05-29 02:24:02,P3,Open,net-sw07,Reporting Suite,Interface flapping on net-sw07,,network-ops,
+INC-1129,2026-07-06 13:40:40,P2,Resolved,mq-broker03,monitoring,Queue backlog growing on mq-broker03,Stuck consumer restarted,platform,2026-07-09 05:41:40
+INC-1130,2026-07-09 06:08:12,P2,Resolved,srv-db11,order-mgmt,Replication lag on srv-db11,Replica resynced from primary,db-team,2026-07-09 16:14:12
+INC-1131,2026-07-21 14:31:31,P2,Resolved,net-sw02,Reporting Suite,Packet loss on net-sw02,Faulty uplink cable replaced,network-ops,2026-07-23 20:20:31
+INC-1132,2026-02-10 04:50:34,P3,In Progress,app-web07,Monitoring Platform,Memory leak on app-web07,,app-support,
+INC-1133,2026-10-09 01:04:42,P4,In Progress,srv-db21,partner-api,Replication lag on srv-db21,,db-team,
+INC-1134,2026-05-29 04:38:53,P3,Closed,srv-db08,Warehouse Scanning,High CPU on srv-db08,"Long-running query killed, index added",db-team,2026-06-01 03:42:53
+INC-1135,2026-07-09 18:27:47,P1,In Progress,srv-db14,Reporting Suite,Replication lag on srv-db14,,db-team,
+INC-1136,2026-06-14 18:27:56,P3,Closed,app-web12,Data Warehouse,Login failures on Data Warehouse,Expired certificate renewed,app-support,2026-06-17 17:11:56
+INC-1137,2026-09-16 19:11:43,P3,Closed,srv-db19,Monitoring Platform,Connection pool exhausted on srv-db19,"Pool size increased, leaking client fixed",db-team,2026-09-18 09:37:43
+INC-1138,2026-07-20 19:11:26,P4,Resolved,srv-db03,Partner API,Connection pool exhausted on srv-db03,"Pool size increased, leaking client fixed",db-team,2026-07-22 11:13:26
+INC-1139,2026-01-10 13:35:40,P4,Resolved,srv-db03,Partner API,High CPU on srv-db03,"Long-running query killed, index added",service-desk,2026-01-10 15:18:40
+INC-1140,2026-03-26 00:10:50,P3,Resolved,app-web12,Data Warehouse,HTTP 500 errors on Data Warehouse,Faulty release rolled back,service-desk,2026-03-26 17:00:50
+INC-1141,2026-02-04 22:50:57,P4,In Progress,app-web09,Data Warehouse,Memory leak on app-web09,,app-support,
+INC-1142,2026-04-21 14:20:14,P3,Resolved,srv-db24,Monitoring Platform,Disk space low on srv-db24,"Old WAL/archive files purged, volume extended",db-team,2026-04-22 12:09:14
+INC-1143,2026-05-17 06:55:56,P3,Resolved,srv-db21,partner-api,Replication lag on srv-db21,Replica resynced from primary,service-desk,2026-05-17 19:47:56
+INC-1144,2026-07-05 20:08:23,P3,Closed,srv-db22,Reporting Suite,Replication lag on srv-db22,Replica resynced from primary,db-team,2026-07-07 14:25:23
+INC-1145,2026-05-22 13:27:45,P4,Closed,net-sw04,Reporting Suite,Packet loss on net-sw04,Faulty uplink cable replaced,network-ops,2026-05-24 02:45:45
+INC-1146,2026-07-02 04:49:49,P4,Closed,srv-db13,Monitoring Platform,Disk space low on srv-db13,"Old WAL/archive files purged, volume extended",db-team,2026-07-02 14:51:49
+INC-1147,2026-04-26 13:08:39,P2,Closed,stor-nas02,Monitoring Platform,Disk failure reported on stor-nas02,"Disk replaced, RAID rebuilt",platform,2026-04-27 14:41:39
+INC-1148,2026-01-13 02:12:30,P3,Closed,srv-db05,Monitoring Platform,Disk space low on srv-db05,"Old WAL/archive files purged, volume extended",db-team,2026-01-13 12:40:30
+INC-1149,2026-06-11 11:23:33,P1,Open,srv-db07,Partner API,Backup job failed on srv-db07,,db-team,
+INC-1150,2026-01-15 20:27:02,P4,Closed,app-web23,Reporting Suite,Login failures on Reporting Suite,Expired certificate renewed,app-support,2026-01-17 09:52:02

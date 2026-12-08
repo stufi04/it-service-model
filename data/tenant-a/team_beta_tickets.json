@@ -1,0 +1,1995 @@
+{
+  "exportedAt": "2026-11-02T06:00:00Z",
+  "source": "beta-tracker",
+  "tickets": [
+    {
+      "ticketId": "BT-2001",
+      "createdEpochMs": 1791551453000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db08.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db08",
+      "details": "Backup job failed on srv-db08. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1791635033000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2002",
+      "createdEpochMs": 1769337830000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "net-sw06.corp.alpha-example.test"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw06",
+      "details": "VPN tunnel down via net-sw06. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2003",
+      "createdEpochMs": 1791901631000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB10.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1791951791000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2004",
+      "createdEpochMs": 1768013954000,
+      "severity": 5,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web23.corp.alpha-example.test"
+        },
+        {
+          "ciName": "unknown-host11.example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web23",
+      "details": "Scheduled job not running on app-web23. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2005",
+      "createdEpochMs": 1788634270000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "STOR-NAS02.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk failure reported on stor-nas02",
+      "details": "Disk failure reported on stor-nas02. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1788667630000,
+      "resolutionNote": "Disk replaced, RAID rebuilt"
+    },
+    {
+      "ticketId": "BT-2006",
+      "createdEpochMs": 1774316956000,
+      "severity": 5,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "APP-WEB07.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2007",
+      "createdEpochMs": 1778980976000,
+      "severity": 4,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "APP-WEB05.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Memory leak on app-web05",
+      "details": "Memory leak on app-web05. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2008",
+      "createdEpochMs": 1767923870000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web16.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Partner API",
+      "details": "Slow response times on Partner API. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1767977690000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2009",
+      "createdEpochMs": 1780923080000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web08.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db09.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Partner API",
+      "details": "Login failures on Partner API. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1781058020000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2010",
+      "createdEpochMs": 1772195936000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web15.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db21.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Data Warehouse",
+      "details": "HTTP 500 errors on Data Warehouse. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1772223716000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2011",
+      "createdEpochMs": 1792011418000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web04.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Order Management",
+      "details": "HTTP 500 errors on Order Management. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1792241638000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2012",
+      "createdEpochMs": 1768653570000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "app-web16.corp.alpha-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web16",
+      "details": "Scheduled job not running on app-web16. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2013",
+      "createdEpochMs": 1772323497000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db24.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db24",
+      "details": "Disk space low on srv-db24. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1772449917000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2014",
+      "createdEpochMs": 1771476603000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw04.corp.alpha-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw04",
+      "details": "Packet loss on net-sw04. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1771531743000,
+      "resolutionNote": "Faulty uplink cable replaced"
+    },
+    {
+      "ticketId": "BT-2015",
+      "createdEpochMs": 1784392125000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB22.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High CPU on srv-db22",
+      "details": "High CPU on srv-db22. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1784483565000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2016",
+      "createdEpochMs": 1782461515000,
+      "severity": 4,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db22.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db22",
+      "details": "Disk space low on srv-db22. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2017",
+      "createdEpochMs": 1770824984000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web09.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Data Warehouse",
+      "details": "HTTP 500 errors on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1771066784000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2018",
+      "createdEpochMs": 1769430889000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db21.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db21",
+      "details": "Backup job failed on srv-db21. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2019",
+      "createdEpochMs": 1776906403000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web22.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Order Management",
+      "details": "Slow response times on Order Management. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2020",
+      "createdEpochMs": 1769637648000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW08.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High latency through net-sw08",
+      "details": "High latency through net-sw08. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1769793708000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2021",
+      "createdEpochMs": 1779916466000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web19.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Warehouse Scanning",
+      "details": "Login failures on Warehouse Scanning. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1780072046000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2022",
+      "createdEpochMs": 1772980716000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web06.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Corporate Email",
+      "details": "Slow response times on Corporate Email. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1773044736000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2023",
+      "createdEpochMs": 1773807517000,
+      "severity": 5,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "SRV-DB06.CORP.ALPHA-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "NET-SW03.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db06",
+      "details": "Disk space low on srv-db06. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2024",
+      "createdEpochMs": 1779795591000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw02.corp.alpha-example.test"
+        }
+      ],
+      "title": "High latency through net-sw02",
+      "details": "High latency through net-sw02. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1780020711000,
+      "resolutionNote": "QoS policy corrected"
+    },
+    {
+      "ticketId": "BT-2025",
+      "createdEpochMs": 1775112902000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db18.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db18",
+      "details": "Connection pool exhausted on srv-db18. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2026",
+      "createdEpochMs": 1780232310000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db24.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db24",
+      "details": "Connection pool exhausted on srv-db24. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1780341210000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2027",
+      "createdEpochMs": 1782019704000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web11.corp.alpha-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web11",
+      "details": "Scheduled job not running on app-web11. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1782026484000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2028",
+      "createdEpochMs": 1780247897000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB13.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db13",
+      "details": "Disk space low on srv-db13. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1780299737000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2029",
+      "createdEpochMs": 1779791230000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "stor-nas02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Volume read-only on stor-nas02",
+      "details": "Volume read-only on stor-nas02. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1779960790000,
+      "resolutionNote": "Filesystem check executed, volume remounted"
+    },
+    {
+      "ticketId": "BT-2030",
+      "createdEpochMs": 1769659655000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Monitoring Platform",
+      "details": "Login failures on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1769815535000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2031",
+      "createdEpochMs": 1781767069000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db02",
+      "details": "Connection pool exhausted on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1781821729000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2032",
+      "createdEpochMs": 1784601986000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker03.corp.alpha-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker03",
+      "details": "Queue backlog growing on mq-broker03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1784784386000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2033",
+      "createdEpochMs": 1772824202000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker01",
+      "details": "Queue backlog growing on mq-broker01. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1772949302000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2034",
+      "createdEpochMs": 1782951377000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB04.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Login failures on Order Management",
+      "details": "Login failures on Order Management. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1783131917000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2035",
+      "createdEpochMs": 1785206903000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB06.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db06",
+      "details": "Connection pool exhausted on srv-db06. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1785253823000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2036",
+      "createdEpochMs": 1789461881000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web09.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Data Warehouse",
+      "details": "Slow response times on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1789606961000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2037",
+      "createdEpochMs": 1774528384000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db09.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db09",
+      "details": "High CPU on srv-db09. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2038",
+      "createdEpochMs": 1784840535000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB05.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Scheduled job not running on app-web05",
+      "details": "Scheduled job not running on app-web05. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1784899575000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2039",
+      "createdEpochMs": 1791869223000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web20.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Warehouse Scanning",
+      "details": "HTTP 500 errors on Warehouse Scanning. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1792014363000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2040",
+      "createdEpochMs": 1788802730000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web23.corp.alpha-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web23",
+      "details": "Scheduled job not running on app-web23. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1788994850000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2041",
+      "createdEpochMs": 1778257856000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web19.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Warehouse Scanning",
+      "details": "Login failures on Warehouse Scanning. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1778326196000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2042",
+      "createdEpochMs": 1792033260000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web12.corp.alpha-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web12",
+      "details": "Memory leak on app-web12. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1792075320000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2043",
+      "createdEpochMs": 1771144729000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db05.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db05",
+      "details": "Connection pool exhausted on srv-db05. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1771175629000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2044",
+      "createdEpochMs": 1768312849000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db18.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db18",
+      "details": "Disk space low on srv-db18. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1768426609000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2045",
+      "createdEpochMs": 1767463089000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db13.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db13",
+      "details": "High CPU on srv-db13. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1767584709000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2046",
+      "createdEpochMs": 1792816146000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB07.CORP.ALPHA-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "srv-db08.corp.alpha-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web07",
+      "details": "Scheduled job not running on app-web07. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1793061306000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2047",
+      "createdEpochMs": 1788942375000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db22.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db22",
+      "details": "Connection pool exhausted on srv-db22. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1789083435000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2048",
+      "createdEpochMs": 1778237688000,
+      "severity": 5,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "NET-SW07.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw07",
+      "details": "VPN tunnel down via net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2049",
+      "createdEpochMs": 1768834552000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "net-sw06.corp.alpha-example.test"
+        }
+      ],
+      "title": "High latency through net-sw06",
+      "details": "High latency through net-sw06. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2050",
+      "createdEpochMs": 1786681470000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB16.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Replication lag on srv-db16",
+      "details": "Replication lag on srv-db16. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1786917570000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2051",
+      "createdEpochMs": 1790221785000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Broker unreachable: mq-broker01",
+      "details": "Broker unreachable: mq-broker01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1790442405000,
+      "resolutionNote": "Broker node restarted, cluster rejoined"
+    },
+    {
+      "ticketId": "BT-2052",
+      "createdEpochMs": 1771113235000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db20",
+      "details": "High CPU on srv-db20. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1771169455000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2053",
+      "createdEpochMs": 1781144642000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web07.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Monitoring Platform",
+      "details": "HTTP 500 errors on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2054",
+      "createdEpochMs": 1779893296000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Order Management",
+      "details": "Login failures on Order Management. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1780136896000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2055",
+      "createdEpochMs": 1770756357000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db21.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db21",
+      "details": "Connection pool exhausted on srv-db21. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1770916197000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2056",
+      "createdEpochMs": 1782418768000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db16.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db16",
+      "details": "Connection pool exhausted on srv-db16. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1782595408000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2057",
+      "createdEpochMs": 1775063358000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db17.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db17",
+      "details": "Connection pool exhausted on srv-db17. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1775265858000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2058",
+      "createdEpochMs": 1775387031000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web10.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Monitoring Platform",
+      "details": "Login failures on Monitoring Platform. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1775419671000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2059",
+      "createdEpochMs": 1773474232000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web04.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Order Management",
+      "details": "Slow response times on Order Management. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2060",
+      "createdEpochMs": 1772580350000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db06.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db06",
+      "details": "Backup job failed on srv-db06. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1772655410000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2061",
+      "createdEpochMs": 1772466422000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "APP-WEB03.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Slow response times on Data Warehouse",
+      "details": "Slow response times on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2062",
+      "createdEpochMs": 1786769172000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw06.corp.alpha-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw06",
+      "details": "Interface flapping on net-sw06. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1786950972000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2063",
+      "createdEpochMs": 1787633869000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db18.corp.alpha-example.test"
+        },
+        {
+          "ciName": "STOR-NAS01.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db18",
+      "details": "Disk space low on srv-db18. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1787764549000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2064",
+      "createdEpochMs": 1776037619000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web17.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Data Warehouse",
+      "details": "Slow response times on Data Warehouse. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1776178319000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2065",
+      "createdEpochMs": 1771617962000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db04.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db04",
+      "details": "Backup job failed on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1771698542000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2066",
+      "createdEpochMs": 1789097146000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web14.corp.alpha-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web14",
+      "details": "Memory leak on app-web14. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1789320286000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2067",
+      "createdEpochMs": 1786218061000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db12.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db12",
+      "details": "Disk space low on srv-db12. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1786255681000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2068",
+      "createdEpochMs": 1786198338000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "SRV-DB01.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "High CPU on srv-db01",
+      "details": "High CPU on srv-db01. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2069",
+      "createdEpochMs": 1771947668000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB19.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "HTTP 500 errors on Warehouse Scanning",
+      "details": "HTTP 500 errors on Warehouse Scanning. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1772204408000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2070",
+      "createdEpochMs": 1787778505000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "SRV-DB17.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db17",
+      "details": "Disk space low on srv-db17. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2071",
+      "createdEpochMs": 1768216925000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db17.corp.alpha-example.test"
+        },
+        {
+          "ciName": "net-sw01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db17",
+      "details": "Connection pool exhausted on srv-db17. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1768261265000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2072",
+      "createdEpochMs": 1781575547000,
+      "severity": 2,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "app-web16.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Partner API",
+      "details": "Slow response times on Partner API. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2073",
+      "createdEpochMs": 1768294249000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER01.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker01",
+      "details": "Queue backlog growing on mq-broker01. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1768442689000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2074",
+      "createdEpochMs": 1790326921000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw07.corp.alpha-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw07",
+      "details": "Interface flapping on net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1790368321000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2075",
+      "createdEpochMs": 1780903240000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW07.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Interface flapping on net-sw07",
+      "details": "Interface flapping on net-sw07. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1781096500000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2076",
+      "createdEpochMs": 1791481238000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "STOR-NAS02.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk failure reported on stor-nas02",
+      "details": "Disk failure reported on stor-nas02. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1791705398000,
+      "resolutionNote": "Disk replaced, RAID rebuilt"
+    },
+    {
+      "ticketId": "BT-2077",
+      "createdEpochMs": 1775729160000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web05.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db24.corp.alpha-example.test"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1775893320000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2078",
+      "createdEpochMs": 1773417139000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "mq-broker02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker02",
+      "details": "Queue backlog growing on mq-broker02. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2079",
+      "createdEpochMs": 1785347809000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "mq-broker03.corp.alpha-example.test"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker03",
+      "details": "Queue backlog growing on mq-broker03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1785595909000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2080",
+      "createdEpochMs": 1789698858000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db03.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db03",
+      "details": "Disk space low on srv-db03. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1789889718000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2081",
+      "createdEpochMs": 1779958620000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "MQ-BROKER03.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Queue backlog growing on mq-broker03",
+      "details": "Queue backlog growing on mq-broker03. Reported by monitoring.",
+      "team": "platform",
+      "resolvedEpochMs": 1779992700000,
+      "resolutionNote": "Stuck consumer restarted"
+    },
+    {
+      "ticketId": "BT-2082",
+      "createdEpochMs": 1769410210000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web01.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db03.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Order Management",
+      "details": "Login failures on Order Management. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2083",
+      "createdEpochMs": 1771982193000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db24.corp.alpha-example.test"
+        },
+        {
+          "ciName": "net-sw02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db24",
+      "details": "Replication lag on srv-db24. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1772003793000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2084",
+      "createdEpochMs": 1779551877000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web19.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Warehouse Scanning",
+      "details": "Login failures on Warehouse Scanning. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2085",
+      "createdEpochMs": 1789920075000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db19.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db19",
+      "details": "Disk space low on srv-db19. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1790010495000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2086",
+      "createdEpochMs": 1770317176000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web15.corp.alpha-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web15",
+      "details": "Memory leak on app-web15. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1770355456000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2087",
+      "createdEpochMs": 1773465002000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db16.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db16",
+      "details": "Backup job failed on srv-db16. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1773517082000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2088",
+      "createdEpochMs": 1787462401000,
+      "severity": 1,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db09.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db09",
+      "details": "Disk space low on srv-db09. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1787482141000,
+      "resolutionNote": "Old WAL/archive files purged, volume extended"
+    },
+    {
+      "ticketId": "BT-2089",
+      "createdEpochMs": 1776679915000,
+      "severity": 4,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "APP-WEB16.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "HTTP 500 errors on Partner API",
+      "details": "HTTP 500 errors on Partner API. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2090",
+      "createdEpochMs": 1783975175000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "app-web08.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db09.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Partner API",
+      "details": "Login failures on Partner API. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2091",
+      "createdEpochMs": 1786080681000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web21.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db15.corp.alpha-example.test"
+        }
+      ],
+      "title": "Scheduled job not running on app-web21",
+      "details": "Scheduled job not running on app-web21. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1786237101000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2092",
+      "createdEpochMs": 1783717608000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web10.corp.alpha-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web10",
+      "details": "Memory leak on app-web10. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1783798128000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2093",
+      "createdEpochMs": 1791498647000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw06.corp.alpha-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw06",
+      "details": "Interface flapping on net-sw06. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1791697607000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2094",
+      "createdEpochMs": 1778872512000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "app-web18.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Corporate Email",
+      "details": "HTTP 500 errors on Corporate Email. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2095",
+      "createdEpochMs": 1780677746000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web19.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db08.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Warehouse Scanning",
+      "details": "Login failures on Warehouse Scanning. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1780905506000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2096",
+      "createdEpochMs": 1785294736000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Disk space low on srv-db02",
+      "details": "Disk space low on srv-db02. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2097",
+      "createdEpochMs": 1788471774000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB10.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Slow response times on Monitoring Platform",
+      "details": "Slow response times on Monitoring Platform. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1788500934000,
+      "resolutionNote": "Cache warmed, extra instance added"
+    },
+    {
+      "ticketId": "BT-2098",
+      "createdEpochMs": 1773818493000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw03.corp.alpha-example.test"
+        }
+      ],
+      "title": "VPN tunnel down via net-sw03",
+      "details": "VPN tunnel down via net-sw03. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1774038333000,
+      "resolutionNote": "IPsec SA renegotiated, keepalive tuned"
+    },
+    {
+      "ticketId": "BT-2099",
+      "createdEpochMs": 1777214568000,
+      "severity": 1,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "SRV-DB22.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Disk space low on srv-db22",
+      "details": "Disk space low on srv-db22. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2100",
+      "createdEpochMs": 1784399200000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db22.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db22",
+      "details": "High CPU on srv-db22. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1784596300000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2101",
+      "createdEpochMs": 1775938973000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db04.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db04",
+      "details": "High CPU on srv-db04. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1776092213000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2102",
+      "createdEpochMs": 1792360882000,
+      "severity": 1,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "net-sw05.corp.alpha-example.test"
+        }
+      ],
+      "title": "Interface flapping on net-sw05",
+      "details": "Interface flapping on net-sw05. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2103",
+      "createdEpochMs": 1774774456000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB11.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db11",
+      "details": "Connection pool exhausted on srv-db11. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1774786276000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2104",
+      "createdEpochMs": 1790527445000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "net-sw05.corp.alpha-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw05",
+      "details": "Packet loss on net-sw05. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1790757425000,
+      "resolutionNote": "Faulty uplink cable replaced"
+    },
+    {
+      "ticketId": "BT-2105",
+      "createdEpochMs": 1778318254000,
+      "severity": 3,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "srv-db16.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db16",
+      "details": "High CPU on srv-db16. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2106",
+      "createdEpochMs": 1778408558000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db21.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas02.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db21",
+      "details": "High CPU on srv-db21. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1778648918000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2107",
+      "createdEpochMs": 1775606887000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Backup job failed on srv-db20",
+      "details": "Backup job failed on srv-db20. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1775786467000,
+      "resolutionNote": "Backup target remounted, job re-run"
+    },
+    {
+      "ticketId": "BT-2108",
+      "createdEpochMs": 1788687241000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "APP-WEB11.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Scheduled job not running on app-web11",
+      "details": "Scheduled job not running on app-web11. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1788803521000,
+      "resolutionNote": "Scheduler re-enabled after patch"
+    },
+    {
+      "ticketId": "BT-2109",
+      "createdEpochMs": 1790231729000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web14.corp.alpha-example.test"
+        }
+      ],
+      "title": "Login failures on Warehouse Scanning",
+      "details": "Login failures on Warehouse Scanning. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1790478089000,
+      "resolutionNote": "Expired certificate renewed"
+    },
+    {
+      "ticketId": "BT-2110",
+      "createdEpochMs": 1773579869000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web15.corp.alpha-example.test"
+        },
+        {
+          "ciName": "srv-db21.corp.alpha-example.test"
+        }
+      ],
+      "title": "HTTP 500 errors on Data Warehouse",
+      "details": "HTTP 500 errors on Data Warehouse. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1773654329000,
+      "resolutionNote": "Faulty release rolled back"
+    },
+    {
+      "ticketId": "BT-2111",
+      "createdEpochMs": 1790914124000,
+      "severity": 5,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "net-sw02.corp.alpha-example.test"
+        }
+      ],
+      "title": "Packet loss on net-sw02",
+      "details": "Packet loss on net-sw02. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2112",
+      "createdEpochMs": 1785693550000,
+      "severity": 5,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db23.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db23",
+      "details": "High CPU on srv-db23. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": 1785909190000,
+      "resolutionNote": "Long-running query killed, index added"
+    },
+    {
+      "ticketId": "BT-2113",
+      "createdEpochMs": 1780748771000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        },
+        {
+          "ciName": "stor-nas01.corp.alpha-example.test"
+        }
+      ],
+      "title": "Replication lag on srv-db20",
+      "details": "Replication lag on srv-db20. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1780950311000,
+      "resolutionNote": "Replica resynced from primary"
+    },
+    {
+      "ticketId": "BT-2114",
+      "createdEpochMs": 1791734533000,
+      "severity": 3,
+      "state": "working",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db20",
+      "details": "Connection pool exhausted on srv-db20. Reported by monitoring.",
+      "team": "service-desk",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2115",
+      "createdEpochMs": 1788635171000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "app-web22.corp.alpha-example.test"
+        }
+      ],
+      "title": "Memory leak on app-web22",
+      "details": "Memory leak on app-web22. Reported by monitoring.",
+      "team": "app-support",
+      "resolvedEpochMs": 1788744311000,
+      "resolutionNote": "Service restarted, heap limit adjusted"
+    },
+    {
+      "ticketId": "BT-2116",
+      "createdEpochMs": 1773654065000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db20",
+      "details": "Connection pool exhausted on srv-db20. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1773786245000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2117",
+      "createdEpochMs": 1777813466000,
+      "severity": 4,
+      "state": "new",
+      "affected": [
+        {
+          "ciName": "SRV-DB08.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db08",
+      "details": "Connection pool exhausted on srv-db08. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": null,
+      "resolutionNote": null
+    },
+    {
+      "ticketId": "BT-2118",
+      "createdEpochMs": 1788214884000,
+      "severity": 2,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "srv-db20.corp.alpha-example.test"
+        }
+      ],
+      "title": "Connection pool exhausted on srv-db20",
+      "details": "Connection pool exhausted on srv-db20. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1788400284000,
+      "resolutionNote": "Pool size increased, leaking client fixed"
+    },
+    {
+      "ticketId": "BT-2119",
+      "createdEpochMs": 1777166339000,
+      "severity": 4,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "NET-SW01.CORP.ALPHA-EXAMPLE.TEST"
+        }
+      ],
+      "title": "Interface flapping on net-sw01",
+      "details": "Interface flapping on net-sw01. Reported by monitoring.",
+      "team": "network-ops",
+      "resolvedEpochMs": 1777390439000,
+      "resolutionNote": "Port speed fixed to 1G full duplex"
+    },
+    {
+      "ticketId": "BT-2120",
+      "createdEpochMs": 1785316474000,
+      "severity": 3,
+      "state": "done",
+      "affected": [
+        {
+          "ciName": "SRV-DB21.CORP.ALPHA-EXAMPLE.TEST"
+        },
+        {
+          "ciName": "stor-nas02.corp.alpha-example.test"
+        }
+      ],
+      "title": "High CPU on srv-db21",
+      "details": "High CPU on srv-db21. Reported by monitoring.",
+      "team": "db-team",
+      "resolvedEpochMs": 1785509374000,
+      "resolutionNote": "Long-running query killed, index added"
+    }
+  ]
+}
