@@ -33,7 +33,7 @@ def client() -> TestClient:
 @pytest.fixture(scope="session")
 def database() -> Engine:
     """Create an empty test database with the public schema migrated."""
-    from app.db import get_engine
+    from app.db.engine import get_engine
     from app.migrate import upgrade_public
 
     server = create_engine(TEST_DATABASE_URL.set(database="postgres"), isolation_level="AUTOCOMMIT")

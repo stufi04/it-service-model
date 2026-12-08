@@ -1,18 +1,19 @@
 from datetime import datetime
+from typing import Annotated
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.db import get_engine
-from app.tenants import (
+from app.api.dependencies import get_tenant_or_404
+from app.models.tenant import (
     SLUG_MAX_LENGTH,
     SLUG_MIN_LENGTH,
     SLUG_PATTERN,
+    Tenant,
     TenantAlreadyExistsError,
-    create_tenant,
-    get_tenant,
 )
+from app.services import tenants_service
 
 router = APIRouter(prefix="/tenants", tags=["tenants"])
 
@@ -51,6 +52,15 @@ class TenantOut(BaseModel):
     timezone: str
     created_at: datetime
 
+    @classmethod
+    def from_tenant(cls, tenant: Tenant) -> "TenantOut":
+        return cls(
+            slug=tenant.slug,
+            name=tenant.name,
+            timezone=tenant.timezone.key,
+            created_at=tenant.created_at,
+        )
+
 
 @router.post(
     "",
@@ -61,15 +71,14 @@ class TenantOut(BaseModel):
 def create(body: TenantCreate, response: Response) -> TenantOut:
     """Register a tenant and create its own database schema and tables."""
     try:
-        with get_engine().begin() as connection:
-            tenant = create_tenant(
-                connection, slug=body.slug, name=body.name, timezone=body.timezone
-            )
+        tenant = tenants_service.create_tenant(
+            slug=body.slug, name=body.name, timezone=body.timezone
+        )
     except TenantAlreadyExistsError as error:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(error)) from None
 
-    response.headers["Location"] = f"/tenants/{tenant['slug']}"
-    return TenantOut(**tenant)
+    response.headers["Location"] = f"/tenants/{tenant.slug}"
+    return TenantOut.from_tenant(tenant)
 
 
 @router.get(
@@ -77,11 +86,5 @@ def create(body: TenantCreate, response: Response) -> TenantOut:
     response_model=TenantOut,
     responses={status.HTTP_404_NOT_FOUND: {"description": "No tenant with this slug."}},
 )
-def read(slug: str) -> TenantOut:
-    with get_engine().connect() as connection:
-        tenant = get_tenant(connection, slug)
-    if tenant is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=f"Tenant '{slug}' not found"
-        )
-    return TenantOut(**tenant)
+def read(tenant: Annotated[Tenant, Depends(get_tenant_or_404)]) -> TenantOut:
+    return TenantOut.from_tenant(tenant)
