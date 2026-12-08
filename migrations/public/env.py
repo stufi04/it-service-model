@@ -1,3 +1,5 @@
+"""Alembic environment for the shared tables in the public schema."""
+
 from logging.config import fileConfig
 
 from alembic import context
@@ -8,16 +10,14 @@ from app.config import get_settings
 config = context.config
 config.set_main_option("sqlalchemy.url", get_settings().database_url)
 
-if config.config_file_name is not None:
+# Only configure logging when run from the alembic CLI. When the app runs
+# migrations itself, fileConfig would disable the app's own loggers.
+if config.config_file_name is not None and config.attributes.get("configure_logger", True):
     fileConfig(config.config_file_name)
 
 # No ORM models: migrations are written by hand, so there is no metadata to
 # autogenerate from.
 target_metadata = None
-
-# TODO: per-tenant schemas. Tenant tables will need to be migrated once per
-# tenant schema (e.g. by looping over the tenant registry and setting the
-# search_path), separately from the shared tables in the public schema.
 
 
 def run_migrations_offline() -> None:

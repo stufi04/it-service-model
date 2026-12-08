@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     services:
-      # Not used by the current tests yet; ready for database tests.
+      # The tests create and use their own database (<name>_test) on this server.
       postgres:
         image: pgvector/pgvector:pg16
         env:
@@ -45,7 +45,7 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Apply migrations
-        run: uv run alembic upgrade head
+        run: uv run python -m app.migrate
 
       - name: Run tests
         run: uv run pytest
