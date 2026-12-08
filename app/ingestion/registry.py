@@ -8,10 +8,13 @@ export) are handled inside that source's mapper.
 """
 
 from app.ingestion.base import Mapper
+from app.ingestion.cmdb_mapper import CmdbMapper
 from app.models.upload import SourceSystem
 
-# Register a mapper instance per source here, e.g. SourceSystem.CMDB: CmdbMapper().
-MAPPERS: dict[SourceSystem, Mapper] = {}
+# One mapper instance per source. Mappers keep no state between calls.
+MAPPERS: dict[SourceSystem, Mapper] = {
+    SourceSystem.CMDB: CmdbMapper(),
+}
 
 
 def get_mapper(source_system: SourceSystem) -> Mapper | None:

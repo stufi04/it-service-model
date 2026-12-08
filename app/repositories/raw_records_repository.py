@@ -39,6 +39,32 @@ def set_outcome(
     connection.execute(query, {"status": status, "reason": reason, "id": raw_record_id})
 
 
+def add_flag(connection: Connection, raw_record_id: int, reason: str) -> None:
+    """Flag a row after it was processed, keeping any earlier reasons.
+    A rejected row stays rejected."""
+    query = text(
+        "UPDATE raw_record SET "
+        "status = CASE WHEN status = :rejected THEN status ELSE :flagged END, "
+        "reason = concat_ws('; ', reason, CAST(:reason AS text)) WHERE id = :id"
+    )
+    connection.execute(
+        query,
+        {
+            "rejected": RowStatus.REJECTED,
+            "flagged": RowStatus.FLAGGED,
+            "reason": reason,
+            "id": raw_record_id,
+        },
+    )
+
+
+def get_position(connection: Connection, raw_record_id: int) -> tuple[int, int]:
+    """(upload_id, row_number) of a raw record."""
+    query = text("SELECT upload_id, row_number FROM raw_record WHERE id = :id")
+    upload_id, row_number = connection.execute(query, {"id": raw_record_id}).one()
+    return upload_id, row_number
+
+
 def count_by_status(connection: Connection, upload_id: int) -> RowCounts:
     query = text(
         "SELECT status, count(*) FROM raw_record WHERE upload_id = :upload_id GROUP BY status"

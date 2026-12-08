@@ -1,5 +1,6 @@
 import pytest
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from app.migrate import upgrade_all
 from app.models.tenant import schema_name_for
@@ -66,6 +67,14 @@ def test_create_tenant_builds_schema_with_all_tables(client, db):
     client.post("/tenants", json=TENANT_A)
 
     assert _tables_in_schema(db, "tenant_tenant_a") == SERVICE_MODEL_TABLES
+
+
+def test_names_are_unique_ignoring_case(client, db):
+    client.post("/tenants", json=TENANT_A)
+
+    with pytest.raises(IntegrityError), db.begin() as connection:
+        connection.execute(text("INSERT INTO tenant_tenant_a.team (name) VALUES ('db-team')"))
+        connection.execute(text("INSERT INTO tenant_tenant_a.team (name) VALUES ('DB-Team')"))
 
 
 def test_created_tenant_can_be_read(client, db):

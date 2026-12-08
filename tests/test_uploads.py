@@ -38,7 +38,7 @@ class FakeTeamMapper(Mapper):
             raise RuntimeError("bug in mapper")
         value = None if name == "null" else name
         context.connection.execute(
-            text("INSERT INTO team (name) VALUES (:name) ON CONFLICT (name) DO NOTHING"),
+            text("INSERT INTO team (name) VALUES (:name) ON CONFLICT (lower(name)) DO NOTHING"),
             {"name": value},
         )
         if name.startswith("x"):
