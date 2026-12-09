@@ -6,7 +6,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from app.ingestion.alpha_mapper import parse_local_time
+from app.ingestion.alpha_mapper import TIME_FORMAT, TIME_FORMAT_TEXT
+from app.ingestion.times import parse_local_time
 from tests.helpers import DATA, TENANTS, issues, query, schema_for, upload
 
 HEADER = (
@@ -317,13 +318,13 @@ def test_later_upload_updates_the_incident_and_replaces_its_ci_link(client, db, 
 
 
 def test_parse_local_time():
-    assert parse_local_time("2026-01-15 12:00:00", BERLIN) == (
+    assert parse_local_time("2026-01-15 12:00:00", BERLIN, TIME_FORMAT, TIME_FORMAT_TEXT) == (
         datetime(2026, 1, 15, 12, tzinfo=BERLIN),
         None,
     )
-    value, problem = parse_local_time("2026-10-25 02:30:00", BERLIN)
+    value, problem = parse_local_time("2026-10-25 02:30:00", BERLIN, TIME_FORMAT, TIME_FORMAT_TEXT)
     assert value is not None and value.utcoffset().total_seconds() == 7200
     assert problem is not None and "ambiguous" in problem
-    assert parse_local_time("2026-03-29 02:30:00", BERLIN)[0] is None
-    assert parse_local_time("2026-02-30 10:00:00", BERLIN)[0] is None
-    assert parse_local_time("", BERLIN)[0] is None
+    assert parse_local_time("2026-03-29 02:30:00", BERLIN, TIME_FORMAT, TIME_FORMAT_TEXT)[0] is None
+    assert parse_local_time("2026-02-30 10:00:00", BERLIN, TIME_FORMAT, TIME_FORMAT_TEXT)[0] is None
+    assert parse_local_time("", BERLIN, TIME_FORMAT, TIME_FORMAT_TEXT)[0] is None

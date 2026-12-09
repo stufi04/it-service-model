@@ -23,17 +23,18 @@ shared by all ticket sources are in incident_mapper.py):
 """
 
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
-from zoneinfo import ZoneInfo
 
 from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
 from app.ingestion.csv_utils import read_csv, width_problem
 from app.ingestion.incident_mapper import FieldLabels, IncidentMapper, ParsedIncident
+from app.ingestion.times import parse_local_time
 from app.models.incident import Incident, IncidentStatus, MatchKey, Priority
 from app.models.upload import SourceSystem
 
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+TIME_FORMAT_TEXT = "YYYY-MM-DD HH:MM:SS"
 
 
 @dataclass(frozen=True)
@@ -103,26 +104,6 @@ def detect_format(columns: list[str] | set[str]) -> AlphaFormat | None:
     return next((f for f in FORMATS if set(f.columns) <= present), None)
 
 
-def parse_local_time(value: str, timezone: ZoneInfo) -> tuple[datetime | None, str | None]:
-    """(time, problem) for a local `YYYY-MM-DD HH:MM:SS` in the given timezone.
-
-    Unreadable or non-existent (skipped by a DST change) -> (None, problem).
-    Ambiguous (repeated by a DST change) -> (earlier reading, problem).
-    """
-    try:
-        naive = datetime.strptime(value, TIME_FORMAT)
-    except ValueError:
-        return None, "is not a valid time (expected YYYY-MM-DD HH:MM:SS)"
-    earlier = naive.replace(tzinfo=timezone, fold=0)
-    if earlier.astimezone(UTC).astimezone(timezone).replace(tzinfo=None) != naive:
-        return None, f"doesn't exist in {timezone.key} (skipped by a DST change)"
-    if earlier.utcoffset() != naive.replace(tzinfo=timezone, fold=1).utcoffset():
-        return earlier, (
-            f"is ambiguous in {timezone.key} (repeated by a DST change), read as the earlier time"
-        )
-    return earlier, None
-
-
 class AlphaMapper(IncidentMapper):
     source_system = SourceSystem.ALPHA
     host_key = MatchKey.NAME  # hosts are CI names
@@ -167,7 +148,11 @@ class AlphaMapper(IncidentMapper):
         times: dict[str, datetime | None] = {}
         for column in (fmt.opened_at, fmt.resolved_at):
             raw = value(column)
-            times[column], problem = parse_local_time(raw, timezone) if raw else (None, None)
+            times[column], problem = (
+                parse_local_time(raw, timezone, TIME_FORMAT, TIME_FORMAT_TEXT)
+                if raw
+                else (None, None)
+            )
             if problem:
                 flags.append(f"{column} {raw} {problem}")
 
