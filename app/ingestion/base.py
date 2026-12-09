@@ -62,17 +62,16 @@ class Mapper(ABC):
     record_type: ClassVar[RecordType]
 
     @abstractmethod
-    def read_rows(self, content: bytes) -> list[dict[str, Any]]:
-        """Decode and parse the whole file into one dict per record.
+    def read_rows(self, content: bytes) -> list[Any]:
+        """Decode and parse the whole file into one value per record (usually a
+        dict; a JSON source may contain anything, which process_row rejects).
 
-        Each dict is stored unchanged as a raw record, so it must be
+        Each record is stored unchanged as a raw record, so it must be
         JSON-serializable. Raise FileFormatError if the file can't be used.
         """
 
     @abstractmethod
-    def process_row(
-        self, context: IngestionContext, raw_record_id: int, row: dict[str, Any]
-    ) -> RowOutcome:
+    def process_row(self, context: IngestionContext, raw_record_id: int, row: Any) -> RowOutcome:
         """Validate and normalize one row and upsert it into the service model."""
 
     def finalize(self, context: IngestionContext) -> None:  # noqa: B027 - optional hook

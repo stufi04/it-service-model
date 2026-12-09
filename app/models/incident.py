@@ -23,6 +23,13 @@ class Priority(StrEnum):
     P4 = "P4"
 
 
+class MatchKey(StrEnum):
+    """Which CI attribute a ticket's host refers to. The value is the ci column."""
+
+    NAME = "name"
+    FQDN = "fqdn"
+
+
 class MatchMethod(StrEnum):
     """How an incident's host was matched to a CI."""
 
@@ -33,28 +40,25 @@ class MatchMethod(StrEnum):
 
 
 @dataclass(frozen=True)
-class IncidentFields:
-    """The values an upload sets on an incident (new or existing)."""
+class Incident:
+    """A ticket from any source, mapped to the internal model.
+
+    Related entities are referenced the way tickets refer to them (the team by
+    name, CIs by host), not by database id: the repository resolves them when
+    the incident is stored.
+    """
 
     source: SourceSystem
     external_id: str  # the source's ticket id, e.g. INC-1001
     title: str
-    description: str | None
-    closing_note: str | None
-    status: IncidentStatus | None
-    status_raw: str | None
-    priority: Priority | None
-    priority_raw: str | None
-    assigned_team_id: int | None
-    channel: str | None
-    opened_at: datetime | None
-    closed_at: datetime | None
-    raw_record_id: int  # the row it was last built from
-
-
-@dataclass(frozen=True)
-class Incident(IncidentFields):
-    id: int
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: datetime | None
+    description: str | None = None
+    closing_note: str | None = None
+    status: IncidentStatus | None = None
+    status_raw: str | None = None
+    priority: Priority | None = None
+    priority_raw: str | None = None
+    team: str | None = None  # name of the assigned team
+    channel: str | None = None
+    opened_at: datetime | None = None
+    closed_at: datetime | None = None
+    hosts: tuple[str, ...] = ()  # affected CIs as the ticket wrote them, once each

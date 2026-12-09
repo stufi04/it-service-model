@@ -94,7 +94,7 @@ curl -X POST http://localhost:8000/tenants/tenant-a/upload \
 
 The response is the ingestion report: row counts (ok / flagged / rejected) and every row that wasn't ok, with the reason. Uploading the exact same file again returns the existing report (HTTP 200) instead of ingesting it twice.
 
-Supported so far: `cmdb` and `alpha`. `beta` and `legacy` return 501 until their mappers are built. Upload the CMDB first so tickets can be linked to their CIs (tickets uploaded earlier are linked when the CMDB arrives).
+Supported so far: `cmdb`, `alpha` and `beta`. `legacy` returns 501 until its mapper is built. Upload the CMDB first so tickets can be linked to their CIs (tickets uploaded earlier are linked when the CMDB arrives).
 
 What to expect from the provided files (see [Data problems](#data-problems)):
 
@@ -102,6 +102,7 @@ What to expect from the provided files (see [Data problems](#data-problems)):
 |---|---|---|
 | `cmdb_assets.csv` | 60 rows, 2 flagged | 50 rows, 2 flagged |
 | `team_alpha_incidents.csv` | 150 rows, 2 flagged | 130 rows, 1 flagged |
+| `team_beta_tickets.json` | 120 tickets, 1 flagged | 100 tickets, 1 flagged |
 
 ## Architecture
 
@@ -117,6 +118,8 @@ _TODO: overview and diagram._
 - **A ticket is kept even if its opening time is missing or unreadable** (`opened_at` is optional, the row flagged): for finding similar tickets, the text and resolution matter more than the date.
 - **Priority is stored as a label, `P1` (highest) to `P4`.** A bare number leaves it unclear which way the scale runs; as text the labels still sort by urgency. Each source maps onto this scale.
 - **Unknown values are kept, not guessed.** A priority or status outside the known scale is stored as NULL with the original in `priority_raw` / `status_raw`.
+- **One shared path for all ticket sources.** Each source only parses its format into a source-neutral draft (`parse`, no database access). Storing it is written once (`IncidentMapper`): duplicate ids, team, insert or update, CI links, consistency checks. A new ticket source is a new `parse`.
+- **A ticket's CI link remembers what it refers to** (`match_key`: the CI's name for alpha, its FQDN for beta), so a link left unresolved is completed by the same rule when the CMDB later adds the CI.
 - **The alpha service isn't stored on the ticket.** A ticket's service comes from its CI in the CMDB; the alpha value is often an alias (`dwh`) and stays in the raw record.
 
 _TODO: more_
@@ -170,6 +173,30 @@ Every host matches a CMDB CI, and statuses agree with the resolution times. Rule
 | Host not in the CMDB | Link kept unresolved, row flagged; linked when a CMDB upload adds the CI |
 | Resolved before opened; resolved/closed without a resolution time, or open with one | Stored as given, row flagged |
 | Ticket id already stored from an earlier upload | Ticket updated, its CI link replaced |
+
+### Beta tickets (`team_beta_tickets.json`)
+
+Found in the files:
+
+| Problem | Where | Handling |
+|---|---|---|
+| Severity has 5 levels (`1`..`5`), our priority scale 4 | both | 1..4 → P1..P4, 5 → P4 (merged into the lowest); raw value kept in `priority_raw` |
+| Different status vocabulary (`new`, `working`, `done`) | both | new → open, working → in_progress, done → resolved |
+| Affected CIs given as FQDNs, often uppercase (`SRV-DB04.INT.BRAVO-EXAMPLE.TEST`) | both | Matched to the CI's FQDN ignoring case |
+| BT-2004 affects a CI that doesn't exist (`unknown-host11.example.test` / `unknown-host22.example.test`) | both | The known CI is linked, the unknown one kept unresolved, row flagged |
+| `details` repeats the title plus ". Reported by monitoring." | both | Stored as given |
+| Times in epoch milliseconds | both | Read as UTC |
+
+Rules for problems a future export could have (the rules shared with alpha apply too: duplicate ids, updates, consistency flags):
+
+| Problem | Handling |
+|---|---|
+| Not UTF-8, invalid JSON, or no `tickets` list | Whole file rejected (422) |
+| A ticket that isn't an object; missing `ticketId` or `title` | Ticket rejected |
+| A field with the wrong type (e.g. `"severity": "3"`) | Not converted: stored as NULL, row flagged |
+| Severity outside 1..5, unknown state | Stored as NULL with the raw value, row flagged |
+| A date before 2000 or after the upload (e.g. seconds sent as milliseconds) | Stored, row flagged as implausible |
+| No affected CIs; an entry without `ciName`; the same CI twice | Kept without links / skipped / stored once; row flagged |
 
 ## How I verified correctness
 
