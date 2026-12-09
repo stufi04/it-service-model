@@ -6,6 +6,8 @@ text before it is embedded (app/similarity).
 
 import re
 
+from app.models.incident import HostLookup, MatchKey
+
 # Abbreviations used for CI name prefixes. Assumes today's naming, where e.g.
 # "srv" only ever means a database server (see the README).
 HOST_PREFIXES = {
@@ -46,3 +48,16 @@ def normalize_host(host: str) -> str | None:
     letters, digits = match.group(1) + match.group(2), match.group(3)
     prefix = HOST_PREFIXES.get(letters)
     return f"{prefix}{int(digits):02d}" if prefix else None
+
+
+def host_lookups(host: str) -> list[HostLookup]:
+    """How to find the CI a free-form host refers to, tried in order: by name,
+    then by FQDN, as written; then by the normalized name. Used for legacy
+    tickets and for the host given to the similarity search."""
+    lookups: list[HostLookup] = [(MatchKey.NAME, host)]
+    if "." in host:
+        lookups.append((MatchKey.FQDN, host))
+    normalized = normalize_host(host)
+    if normalized is not None and normalized != host.lower():
+        lookups.append((MatchKey.NAME, normalized))
+    return lookups

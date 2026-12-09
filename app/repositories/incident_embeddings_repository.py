@@ -6,6 +6,8 @@ from collections.abc import Sequence
 
 from sqlalchemy import Connection, text
 
+from app.models.similarity import SimilarIncident
+
 
 def find_text_hashes(connection: Connection, incident_ids: list[int], model: str) -> dict[int, str]:
     """incident_id -> text_hash of the stored vectors made by this model."""
@@ -35,6 +37,45 @@ def upsert(
             "embedding": to_vector_literal(vector),
         },
     )
+
+
+def nearest_resolved(
+    connection: Connection, vector: Sequence[float], model: str, limit: int
+) -> list[SimilarIncident]:
+    """The resolved incidents (those with a closing note) whose text is closest
+    to the vector, most similar first, with the CIs they affect. Only vectors
+    made by the same model are comparable."""
+    query = text(
+        "WITH nearest AS ("
+        "  SELECT e.incident_id, 1 - (e.embedding <=> CAST(:vector AS vector)) AS similarity"
+        "  FROM incident_embedding e JOIN incident i ON i.id = e.incident_id"
+        "  WHERE i.closing_note IS NOT NULL AND e.model = :model"
+        "  ORDER BY e.embedding <=> CAST(:vector AS vector) LIMIT :limit"
+        ") "
+        "SELECT i.id, i.external_id, i.source, i.title, i.closing_note AS resolution, "
+        "n.similarity, "
+        "COALESCE(array_agg(c.id) FILTER (WHERE c.id IS NOT NULL), '{}') AS ci_ids, "
+        "COALESCE(array_agg(c.name) FILTER (WHERE c.id IS NOT NULL), '{}') AS ci_names, "
+        "COALESCE(array_agg(DISTINCT c.type) FILTER (WHERE c.type IS NOT NULL), '{}') AS ci_types, "
+        "COALESCE(array_agg(DISTINCT c.service_id) FILTER (WHERE c.service_id IS NOT NULL), '{}') "
+        "AS service_ids "
+        "FROM nearest n JOIN incident i ON i.id = n.incident_id "
+        "LEFT JOIN incident_ci l ON l.incident_id = i.id LEFT JOIN ci c ON c.id = l.ci_id "
+        "GROUP BY i.id, n.similarity ORDER BY n.similarity DESC, i.id"
+    )
+    params = {"vector": to_vector_literal(vector), "model": model, "limit": limit}
+    return [
+        SimilarIncident(
+            **{
+                **row,
+                **{
+                    key: tuple(row[key])
+                    for key in ("ci_ids", "ci_names", "ci_types", "service_ids")
+                },
+            }
+        )
+        for row in connection.execute(query, params).mappings()
+    ]
 
 
 def to_vector_literal(vector: Sequence[float]) -> str:

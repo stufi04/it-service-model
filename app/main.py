@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api import tenants_router, uploads_router
+from app.api import similarity_router, tenants_router, uploads_router
 from app.db.engine import get_engine
 
 app = FastAPI(
@@ -13,6 +13,7 @@ app = FastAPI(
 )
 app.include_router(tenants_router.router)
 app.include_router(uploads_router.router)
+app.include_router(similarity_router.router)
 
 
 @app.get("/health", tags=["ops"])
