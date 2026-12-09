@@ -30,12 +30,16 @@ class MatchKey(StrEnum):
     FQDN = "fqdn"
 
 
+# One way to look a ticket's host up: the CI attribute and the value to match.
+type HostLookup = tuple[MatchKey, str]
+
+
 class MatchMethod(StrEnum):
     """How an incident's host was matched to a CI."""
 
-    EXACT = "exact"  # the CI's name, ignoring case
+    EXACT = "exact"  # the host as written, ignoring case
+    NORMALIZED = "normalized"  # a normalized form of the host (e.g. legacy "DB01")
     ALIAS = "alias"
-    NORMALIZED = "normalized"
     UNRESOLVED = "unresolved"  # no CI found (yet)
 
 

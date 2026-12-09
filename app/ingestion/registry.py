@@ -11,6 +11,7 @@ from app.ingestion.alpha_mapper import AlphaMapper
 from app.ingestion.base import Mapper
 from app.ingestion.beta_mapper import BetaMapper
 from app.ingestion.cmdb_mapper import CmdbMapper
+from app.ingestion.legacy_mapper import LegacyMapper
 from app.models.upload import SourceSystem
 
 # One mapper instance per source. Mappers keep no state between calls.
@@ -18,6 +19,7 @@ MAPPERS: dict[SourceSystem, Mapper] = {
     SourceSystem.CMDB: CmdbMapper(),
     SourceSystem.ALPHA: AlphaMapper(),
     SourceSystem.BETA: BetaMapper(),
+    SourceSystem.LEGACY: LegacyMapper(),
 }
 
 

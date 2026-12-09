@@ -196,7 +196,9 @@ def test_unexpected_error_rolls_back_rows_and_marks_upload_failed(db, tenant_a, 
     assert _query(db, "SELECT * FROM tenant_tenant_a.team") == []
 
 
-def test_source_without_mapper_returns_501_and_stores_nothing(client, db, tenant_a):
+def test_source_without_mapper_returns_501_and_stores_nothing(client, db, tenant_a, monkeypatch):
+    monkeypatch.delitem(registry.MAPPERS, SourceSystem.LEGACY)
+
     response = _upload(client, source="legacy")
 
     assert response.status_code == 501

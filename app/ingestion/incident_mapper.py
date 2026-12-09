@@ -18,7 +18,7 @@ from typing import Any, ClassVar
 
 from app.ingestion.base import IngestionContext, Mapper, RowOutcome
 from app.models.ci import NamedEntity
-from app.models.incident import Incident, IncidentStatus, MatchKey
+from app.models.incident import HostLookup, Incident, IncidentStatus, MatchKey
 from app.models.upload import RecordType
 from app.repositories import (
     incident_cis_repository,
@@ -34,7 +34,7 @@ class FieldLabels:
     """The source's own names for fields, so messages point at the file."""
 
     opened_at: str
-    closed_at: str
+    closed_at: str | None  # None: the source has no resolution time
     status: str
     host: str
 
@@ -53,6 +53,11 @@ class ParsedIncident:
 class IncidentMapper(Mapper):
     record_type = RecordType.INCIDENT
     host_key: ClassVar[MatchKey]  # which CI attribute the source's hosts refer to
+
+    def lookups(self, host: str) -> list[HostLookup]:
+        """How to find the CI a host refers to, tried in order. By default the
+        host as written, against the source's host_key."""
+        return [(self.host_key, host)]
 
     @abstractmethod
     def parse(self, context: IngestionContext, row: Any) -> ParsedIncident | RowOutcome:
@@ -85,7 +90,7 @@ class IncidentMapper(Mapper):
             connection, incident, team_id=team_id, raw_record_id=raw_record_id
         )
         unresolved = incident_cis_repository.replace_for_incident(
-            connection, incident_id, list(incident.hosts), self.host_key
+            connection, incident_id, [(host, self.lookups(host)) for host in incident.hosts]
         )
         flags.extend(f"{parsed.labels.host} {host} is not in the CMDB" for host in unresolved)
 
@@ -94,6 +99,8 @@ class IncidentMapper(Mapper):
 
 def _consistency_flags(parsed: ParsedIncident) -> list[str]:
     incident, labels, flags = parsed.incident, parsed.labels, []
+    if labels.closed_at is None:  # the source has no resolution time
+        return flags
     if incident.opened_at and incident.closed_at and incident.closed_at < incident.opened_at:
         flags.append(f"{labels.closed_at} is before {labels.opened_at}")
     if incident.status in _DONE and not parsed.closed_at_given:

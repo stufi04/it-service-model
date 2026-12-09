@@ -94,7 +94,7 @@ curl -X POST http://localhost:8000/tenants/tenant-a/upload \
 
 The response is the ingestion report: row counts (ok / flagged / rejected) and every row that wasn't ok, with the reason. Uploading the exact same file again returns the existing report (HTTP 200) instead of ingesting it twice.
 
-Supported so far: `cmdb`, `alpha` and `beta`. `legacy` returns 501 until its mapper is built. Upload the CMDB first so tickets can be linked to their CIs (tickets uploaded earlier are linked when the CMDB arrives).
+All four sources are supported. Upload the CMDB first so tickets can be linked to their CIs (tickets uploaded earlier are linked when the CMDB arrives).
 
 What to expect from the provided files (see [Data problems](#data-problems)):
 
@@ -103,6 +103,7 @@ What to expect from the provided files (see [Data problems](#data-problems)):
 | `cmdb_assets.csv` | 60 rows, 2 flagged | 50 rows, 2 flagged |
 | `team_alpha_incidents.csv` | 150 rows, 2 flagged | 130 rows, 1 flagged |
 | `team_beta_tickets.json` | 120 tickets, 1 flagged | 100 tickets, 1 flagged |
+| `legacy_helpdesk_export.csv` | 82 rows, 9 flagged, 2 rejected | 72 rows, 7 flagged, 2 rejected |
 
 ## Architecture
 
@@ -119,7 +120,8 @@ _TODO: overview and diagram._
 - **Priority is stored as a label, `P1` (highest) to `P4`.** A bare number leaves it unclear which way the scale runs; as text the labels still sort by urgency. Each source maps onto this scale.
 - **Unknown values are kept, not guessed.** A priority or status outside the known scale is stored as NULL with the original in `priority_raw` / `status_raw`.
 - **One shared path for all ticket sources.** Each source only parses its format into a source-neutral draft (`parse`, no database access). Storing it is written once (`IncidentMapper`): duplicate ids, team, insert or update, CI links, consistency checks. A new ticket source is a new `parse`.
-- **A ticket's CI link remembers what it refers to** (`match_key`: the CI's name for alpha, its FQDN for beta), so a link left unresolved is completed by the same rule when the CMDB later adds the CI.
+- **A ticket's CI link remembers how it was looked up**: the CI attribute (`match_key`: name or FQDN) and the value (`host_lookup`, e.g. `srv-db01` for legacy's `DB01`). A link left unresolved is completed by the same rule when the CMDB later adds the CI. `match_method` tells exact links (the host as written) from normalized ones, so guessed links can be reviewed.
+- **Hosts are normalized by a rule, not by stored aliases.** The legacy variants are regular, and a rule resolves all of them. The `alias` table is kept for the exceptions a rule can't express (renamed CIs, one-off names), added manually; matching would then be exact → alias → rule.
 - **The alpha service isn't stored on the ticket.** A ticket's service comes from its CI in the CMDB; the alpha value is often an alias (`dwh`) and stays in the raw record.
 
 _TODO: more_
@@ -198,6 +200,28 @@ Rules for problems a future export could have (the rules shared with alpha apply
 | A date before 2000 or after the upload (e.g. seconds sent as milliseconds) | Stored, row flagged as implausible |
 | No affected CIs; an entry without `ciName`; the same CI twice | Kept without links / skipped / stored once; row flagged |
 
+### Legacy helpdesk (`legacy_helpdesk_export.csv`)
+
+Found in the files:
+
+| Problem | Where | Handling |
+|---|---|---|
+| Windows-1252, not UTF-8 (`Störung`, `gelöst`) | both | Read as Windows-1252. A file that is valid UTF-8 with non-ASCII characters is rejected (422) rather than silently misread |
+| German, `;`-separated, own column names (`Ticket-Nr`, `Datum`, `Rechner`, `Beschreibung`, `Status`, `Prio`) | both | Mapped; `Bemerkung` is always empty and ignored |
+| Status and priority in German | both | offen / in Bearbeitung / gelöst / geschlossen → open / in_progress / resolved / closed; kritisch / hoch / mittel / niedrig → P1..P4. Confirmed by the 13 tickets that reference an alpha incident: every pair agrees under this mapping |
+| `Datum` is the only time | both | Read as the opening time in the tenant's timezone (the referenced pairs are within ~20 minutes of alpha's opening time). No resolution time, so the checks that need one are skipped |
+| Hosts written many ways: `srv_db23`, `app web08`, `DB01`, `Srv-07`, `WEB13`, `SW03`, `broker02`, FQDNs, trailing spaces | both | Exact name or FQDN match first; otherwise a normalization rule (separators → `-`, abbreviations `db`/`srv` → `srv-db`, `web`/`app` → `app-web`, `sw`/`net` → `net-sw`, `mq`/`broker` → `mq-broker`, `nas` → `stor-nas`, number padded to 2 digits). Resolves every non-empty host, and agrees with the host named in the description wherever there is one. Stored as `normalized` |
+| `Rechner` empty | A: 5, B: 4 | Kept without a CI link, row flagged (the host isn't guessed from the description) |
+| `Datum` empty | A: 4, B: 3 | Stored as NULL, row flagged |
+| `HD-5029` twice, identical | both | Later row rejected (shared duplicate rule) |
+| `HD-BROKEN;31.02.2026 25:61;;;;` | both | Rejected: 6 values instead of 7 |
+| `Störung:` prefix and `(siehe INC-…)` in the description | both | Title without them. The description holds only the reference, when there is one: the rest of `Beschreibung` would repeat the title |
+| Tickets that are the same incident as an alpha one (`siehe INC-1112`; 10 in A, 3 in B) | both | Both kept, not linked; the reference stays in the description (see next steps) |
+
+Assumption: the abbreviation table reflects today's naming, where e.g. `srv` only ever means a database server. If a tenant had both `srv-db01` and `srv-app01`, `Srv-01` would still map to `srv-db01`; such links are marked `normalized` for review. A dotted host that matches no CI's FQDN is left unresolved rather than linked by its host part, so an unknown domain is never matched to this tenant's CI.
+
+Rules for problems a future export could have: unknown status or priority → NULL with the raw value, flagged; unreadable or non-existent `Datum` → NULL, flagged; a host that matches no CI → unresolved, flagged, linked when the CMDB adds it; a missing used column → whole file rejected.
+
 ## How I verified correctness
 
 _TODO_
@@ -208,4 +232,7 @@ _TODO_
 
 ## What I did not do / next steps
 
-_TODO_
+- **Cross-source duplicates.** 13 legacy tickets reference the alpha incident they duplicate (`siehe INC-…`). They are stored as separate incidents; linking or merging them (and finding unreferenced ones) matters for Part 2's similar-ticket search.
+- **Manual aliases** for CIs whose names no rule can resolve, or that were renamed (the `alias` table exists, unused).
+
+_TODO: more_
