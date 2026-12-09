@@ -1,31 +1,29 @@
 """Shared base for ticket sources (alpha, beta, legacy).
 
-Each source only parses its own format into an IncidentDraft: the incident's
-values already mapped to the internal model, plus the problems found while
-parsing. Everything after that is the same for every source and lives here:
+Each source only parses its own format into an Incident (the internal model),
+plus the problems found while parsing. The rest is the same for every source
+and lives here:
 
 - the same id twice in one file rejects the later row;
-- the assigned team is created if new;
-- the incident is inserted, or updated if its (source, id) is known;
-- its CI links are replaced, and hosts matching no CI are flagged (they're
-  linked automatically when a CMDB upload adds the CI);
-- status and resolution time are checked against each other.
+- status and resolution time are checked against each other;
+- the incident is stored: its team created if new, the incident inserted or
+  updated, its CI links replaced;
+- hosts matching no CI are flagged (they're linked automatically when a CMDB
+  upload adds the CI).
 """
 
 from abc import abstractmethod
-from dataclasses import dataclass, field
-from datetime import datetime
+from dataclasses import dataclass
 from typing import Any, ClassVar
 
 from app.ingestion.base import IngestionContext, Mapper, RowOutcome
 from app.models.ci import NamedEntity
-from app.models.incident import IncidentFields, IncidentStatus, MatchKey, Priority
+from app.models.incident import Incident, IncidentStatus, MatchKey
 from app.models.upload import RecordType
 from app.repositories import (
     incident_cis_repository,
     incidents_repository,
     named_entities_repository,
-    raw_records_repository,
 )
 
 _DONE = {IncidentStatus.RESOLVED, IncidentStatus.CLOSED}
@@ -42,25 +40,14 @@ class FieldLabels:
 
 
 @dataclass(frozen=True)
-class IncidentDraft:
-    """One ticket parsed and mapped to the internal model, not yet stored."""
+class ParsedIncident:
+    """A parsed row: the incident, plus what the shared checks need to know
+    about the file it came from."""
 
-    external_id: str
-    title: str
+    incident: Incident
     labels: FieldLabels
-    description: str | None = None
-    closing_note: str | None = None
-    status: IncidentStatus | None = None
-    status_raw: str | None = None
-    priority: Priority | None = None
-    priority_raw: str | None = None
-    team: str | None = None  # name of the assigned team
-    channel: str | None = None
-    opened_at: datetime | None = None
-    closed_at: datetime | None = None
-    closed_at_given: bool = False  # the source had a resolution time, even if unreadable
-    hosts: tuple[str, ...] = ()  # affected CIs as written, already de-duplicated
-    flags: tuple[str, ...] = field(default=())  # problems found while parsing
+    closed_at_given: bool  # the source had a resolution time, even if unreadable
+    flags: tuple[str, ...] = ()  # problems found while parsing
 
 
 class IncidentMapper(Mapper):
@@ -68,67 +55,49 @@ class IncidentMapper(Mapper):
     host_key: ClassVar[MatchKey]  # which CI attribute the source's hosts refer to
 
     @abstractmethod
-    def parse(self, context: IngestionContext, row: Any) -> IncidentDraft | RowOutcome:
+    def parse(self, context: IngestionContext, row: Any) -> ParsedIncident | RowOutcome:
         """Map one row, or return a rejection. Must not touch the database."""
 
     def process_row(self, context: IngestionContext, raw_record_id: int, row: Any) -> RowOutcome:
-        draft = self.parse(context, row)
-        if isinstance(draft, RowOutcome):
-            return draft
-        connection = context.connection
+        parsed = self.parse(context, row)
+        if isinstance(parsed, RowOutcome):
+            return parsed
+        incident, connection = parsed.incident, context.connection
 
-        existing = incidents_repository.find_by_external_id(
-            connection, self.source_system, draft.external_id
+        source_row = incidents_repository.find_source_row(
+            connection, incident.source, incident.external_id
         )
-        if existing is not None:
-            upload_id, row_number = raw_records_repository.get_position(
-                connection, existing.raw_record_id
-            )
+        if source_row is not None:
+            upload_id, row_number = source_row
             if upload_id == context.upload_id:
-                return RowOutcome.rejected(f"duplicate of row {row_number} ({draft.external_id})")
+                return RowOutcome.rejected(
+                    f"duplicate of row {row_number} ({incident.external_id})"
+                )
 
-        flags = [*draft.flags, *_consistency_flags(draft)]
+        flags = [*parsed.flags, *_consistency_flags(parsed)]
 
-        fields = IncidentFields(
-            source=self.source_system,
-            external_id=draft.external_id,
-            title=draft.title,
-            description=draft.description,
-            closing_note=draft.closing_note,
-            status=draft.status,
-            status_raw=draft.status_raw,
-            priority=draft.priority,
-            priority_raw=draft.priority_raw,
-            assigned_team_id=named_entities_repository.get_or_create_id(
-                connection, NamedEntity.TEAM, draft.team
-            )
-            if draft.team
-            else None,
-            channel=draft.channel,
-            opened_at=draft.opened_at,
-            closed_at=draft.closed_at,
-            raw_record_id=raw_record_id,
+        team_id = (
+            named_entities_repository.get_or_create_id(connection, NamedEntity.TEAM, incident.team)
+            if incident.team
+            else None
         )
-        if existing is None:
-            incident_id = incidents_repository.insert_incident(connection, fields)
-        else:
-            incident_id = existing.id
-            incidents_repository.update_incident(connection, existing.id, fields)
-
+        incident_id = incidents_repository.upsert_incident(
+            connection, incident, team_id=team_id, raw_record_id=raw_record_id
+        )
         unresolved = incident_cis_repository.replace_for_incident(
-            connection, incident_id, list(draft.hosts), self.host_key
+            connection, incident_id, list(incident.hosts), self.host_key
         )
-        flags.extend(f"{draft.labels.host} {host} is not in the CMDB" for host in unresolved)
+        flags.extend(f"{parsed.labels.host} {host} is not in the CMDB" for host in unresolved)
 
         return RowOutcome.flagged(*flags) if flags else RowOutcome.ok()
 
 
-def _consistency_flags(draft: IncidentDraft) -> list[str]:
-    labels, flags = draft.labels, []
-    if draft.opened_at and draft.closed_at and draft.closed_at < draft.opened_at:
+def _consistency_flags(parsed: ParsedIncident) -> list[str]:
+    incident, labels, flags = parsed.incident, parsed.labels, []
+    if incident.opened_at and incident.closed_at and incident.closed_at < incident.opened_at:
         flags.append(f"{labels.closed_at} is before {labels.opened_at}")
-    if draft.status in _DONE and not draft.closed_at_given:
-        flags.append(f"{labels.status} {draft.status_raw} but no {labels.closed_at}")
-    if draft.status is not None and draft.status not in _DONE and draft.closed_at_given:
-        flags.append(f"{labels.status} {draft.status_raw} but {labels.closed_at} is set")
+    if incident.status in _DONE and not parsed.closed_at_given:
+        flags.append(f"{labels.status} {incident.status_raw} but no {labels.closed_at}")
+    if incident.status is not None and incident.status not in _DONE and parsed.closed_at_given:
+        flags.append(f"{labels.status} {incident.status_raw} but {labels.closed_at} is set")
     return flags

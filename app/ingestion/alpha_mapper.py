@@ -29,8 +29,8 @@ from zoneinfo import ZoneInfo
 
 from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
 from app.ingestion.csv_utils import read_csv, width_problem
-from app.ingestion.incident_mapper import FieldLabels, IncidentDraft, IncidentMapper
-from app.models.incident import IncidentStatus, MatchKey, Priority
+from app.ingestion.incident_mapper import FieldLabels, IncidentMapper, ParsedIncident
+from app.models.incident import Incident, IncidentStatus, MatchKey, Priority
 from app.models.upload import SourceSystem
 
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -134,7 +134,7 @@ class AlphaMapper(IncidentMapper):
             raise FileFormatError(f"Header matches no known alpha format; expected {expected}")
         return rows  # stored as received; the format is detected again per row
 
-    def parse(self, context: IngestionContext, row: dict[str, Any]) -> IncidentDraft | RowOutcome:
+    def parse(self, context: IngestionContext, row: dict[str, Any]) -> ParsedIncident | RowOutcome:
         if problem := width_problem(row):
             return RowOutcome.rejected(problem)
 
@@ -181,15 +181,10 @@ class AlphaMapper(IncidentMapper):
         if status_raw and status is None:
             flags.append(f"unknown {fmt.status} '{status_raw}'")
 
-        return IncidentDraft(
+        incident = Incident(
+            source=self.source_system,
             external_id=external_id,
             title=summary,
-            labels=FieldLabels(
-                opened_at=fmt.opened_at,
-                closed_at=fmt.resolved_at,
-                status=fmt.status,
-                host=fmt.host,
-            ),
             description=None,  # alpha has only a summary
             closing_note=value(fmt.resolution) or None,
             status=status,
@@ -200,7 +195,16 @@ class AlphaMapper(IncidentMapper):
             channel=value(fmt.channel) or None,
             opened_at=times[fmt.opened_at],
             closed_at=times[fmt.resolved_at],
-            closed_at_given=bool(value(fmt.resolved_at)),
             hosts=(host,),
+        )
+        return ParsedIncident(
+            incident=incident,
+            labels=FieldLabels(
+                opened_at=fmt.opened_at,
+                closed_at=fmt.resolved_at,
+                status=fmt.status,
+                host=fmt.host,
+            ),
+            closed_at_given=bool(value(fmt.resolved_at)),
             flags=tuple(flags),
         )

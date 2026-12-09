@@ -23,8 +23,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
-from app.ingestion.incident_mapper import FieldLabels, IncidentDraft, IncidentMapper
-from app.models.incident import IncidentStatus, MatchKey, Priority
+from app.ingestion.incident_mapper import FieldLabels, IncidentMapper, ParsedIncident
+from app.models.incident import Incident, IncidentStatus, MatchKey, Priority
 from app.models.upload import SourceSystem
 
 SEVERITIES = {1: Priority.P1, 2: Priority.P2, 3: Priority.P3, 4: Priority.P4, 5: Priority.P4}
@@ -57,7 +57,7 @@ class BetaMapper(IncidentMapper):
             raise FileFormatError('Expected a JSON object with a "tickets" list')
         return tickets  # each stored as received, even if it isn't an object
 
-    def parse(self, context: IngestionContext, row: Any) -> IncidentDraft | RowOutcome:
+    def parse(self, context: IngestionContext, row: Any) -> ParsedIncident | RowOutcome:
         if not isinstance(row, dict):
             return RowOutcome.rejected("ticket is not a JSON object")
 
@@ -101,10 +101,10 @@ class BetaMapper(IncidentMapper):
         if missing_optional:
             flags.insert(0, f"missing {', '.join(missing_optional)}")
 
-        return IncidentDraft(
+        incident = Incident(
+            source=self.source_system,
             external_id=external_id,
             title=title,
-            labels=LABELS,
             description=description,
             closing_note=closing_note,
             status=status,
@@ -114,8 +114,12 @@ class BetaMapper(IncidentMapper):
             team=team,
             opened_at=opened_at,
             closed_at=closed_at,
-            closed_at_given=not fields.absent("resolvedEpochMs"),
             hosts=tuple(hosts),
+        )
+        return ParsedIncident(
+            incident=incident,
+            labels=LABELS,
+            closed_at_given=not fields.absent("resolvedEpochMs"),
             flags=tuple(flags),
         )
 
