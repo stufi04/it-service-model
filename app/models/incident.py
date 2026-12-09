@@ -66,3 +66,13 @@ class Incident:
     opened_at: datetime | None = None
     closed_at: datetime | None = None
     hosts: tuple[str, ...] = ()  # affected CIs as the ticket wrote them, once each
+
+
+@dataclass(frozen=True)
+class IncidentText:
+    """What the similarity search embeds for a stored incident."""
+
+    id: int
+    title: str
+    description: str | None
+    hosts: tuple[str, ...]  # its hosts as the ticket wrote them, to mask

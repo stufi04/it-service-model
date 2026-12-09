@@ -9,7 +9,9 @@ and lives here:
 - the incident is stored: its team created if new, the incident inserted or
   updated, its CI links replaced;
 - hosts matching no CI are flagged (they're linked automatically when a CMDB
-  upload adds the CI).
+  upload adds the CI);
+- after all rows, the incidents the upload created or changed are embedded
+  for the similarity search.
 """
 
 from abc import abstractmethod
@@ -25,6 +27,7 @@ from app.repositories import (
     incidents_repository,
     named_entities_repository,
 )
+from app.similarity.indexing import embed_upload_incidents
 
 _DONE = {IncidentStatus.RESOLVED, IncidentStatus.CLOSED}
 
@@ -95,6 +98,9 @@ class IncidentMapper(Mapper):
         flags.extend(f"{parsed.labels.host} {host} is not in the CMDB" for host in unresolved)
 
         return RowOutcome.flagged(*flags) if flags else RowOutcome.ok()
+
+    def finalize(self, context: IngestionContext) -> None:
+        embed_upload_incidents(context.connection, context.upload_id)
 
 
 def _consistency_flags(parsed: ParsedIncident) -> list[str]:

@@ -11,7 +11,15 @@ WORKDIR /app
 
 # Install dependencies first so this layer is cached when only code changes.
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+# uv's download cache lives in a build cache mount, not in the image.
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
+
+# Download the embedding model at build time, so the API never needs the network
+# for it (HF_HUB_OFFLINE). Must match EMBEDDING_MODEL in app/config.py.
+ENV FASTEMBED_CACHE_PATH=/opt/fastembed
+ARG EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+RUN .venv/bin/python -c "from fastembed import TextEmbedding; TextEmbedding('${EMBEDDING_MODEL}')"
+ENV HF_HUB_OFFLINE=1
 
 COPY . .
 

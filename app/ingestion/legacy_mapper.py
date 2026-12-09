@@ -27,6 +27,7 @@ from typing import Any
 
 from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
 from app.ingestion.csv_utils import parse_csv, width_problem
+from app.ingestion.hosts import normalize_host
 from app.ingestion.incident_mapper import FieldLabels, IncidentMapper, ParsedIncident
 from app.ingestion.times import parse_local_time
 from app.models.incident import HostLookup, Incident, IncidentStatus, MatchKey, Priority
@@ -54,39 +55,6 @@ LABELS = FieldLabels(opened_at="Datum", closed_at=None, status="Status", host="R
 
 _PREFIX = re.compile(r"^\s*störung\s*:\s*", re.IGNORECASE)
 _REFERENCE = re.compile(r"\s*\(siehe [^)]*\)\s*$", re.IGNORECASE)
-
-# Abbreviations used for CI name prefixes. Assumes today's naming, where e.g.
-# "srv" only ever means a database server (see the README).
-HOST_PREFIXES = {
-    "srv": "srv-db",
-    "db": "srv-db",
-    "srvdb": "srv-db",
-    "app": "app-web",
-    "web": "app-web",
-    "appweb": "app-web",
-    "net": "net-sw",
-    "sw": "net-sw",
-    "netsw": "net-sw",
-    "mq": "mq-broker",
-    "broker": "mq-broker",
-    "mqbroker": "mq-broker",
-    "nas": "stor-nas",
-    "stor": "stor-nas",
-    "stornas": "stor-nas",
-}
-_HOST = re.compile(r"([a-z]+)[-_ ]?([a-z]*)[-_ ]?(\d+)")
-
-
-def normalize_host(host: str) -> str | None:
-    """The CI name a legacy host most likely means, e.g. "DB01", "Srv-01",
-    "srv_db01" and "srv db01" -> "srv-db01". None if the host doesn't follow
-    the pattern, or looks like an FQDN (those must match a CI's FQDN exactly)."""
-    match = _HOST.fullmatch(host.strip().lower())
-    if match is None:
-        return None
-    letters, digits = match.group(1) + match.group(2), match.group(3)
-    prefix = HOST_PREFIXES.get(letters)
-    return f"{prefix}{int(digits):02d}" if prefix else None
 
 
 def decode(content: bytes) -> str:

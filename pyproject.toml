@@ -13,6 +13,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "alembic>=1.14",
     "tzdata>=2026.6",           # IANA time zones for zoneinfo, independent of the OS
+    "fastembed>=0.7.4",         # local text embeddings (ONNX Runtime, no PyTorch)
 ]
 
 [dependency-groups]
