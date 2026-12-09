@@ -27,7 +27,7 @@ from typing import Any
 
 from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
 from app.ingestion.csv_utils import parse_csv, width_problem
-from app.ingestion.hosts import normalize_host
+from app.ingestion.hosts import host_lookups
 from app.ingestion.incident_mapper import FieldLabels, IncidentMapper, ParsedIncident
 from app.ingestion.times import parse_local_time
 from app.models.incident import HostLookup, Incident, IncidentStatus, MatchKey, Priority
@@ -87,14 +87,7 @@ class LegacyMapper(IncidentMapper):
         return rows
 
     def lookups(self, host: str) -> list[HostLookup]:
-        """By name, then by FQDN, as written; then by the normalized name."""
-        lookups: list[HostLookup] = [(MatchKey.NAME, host)]
-        if "." in host:
-            lookups.append((MatchKey.FQDN, host))
-        normalized = normalize_host(host)
-        if normalized is not None and normalized != host.lower():
-            lookups.append((MatchKey.NAME, normalized))
-        return lookups
+        return host_lookups(host)
 
     def parse(self, context: IngestionContext, row: dict[str, Any]) -> ParsedIncident | RowOutcome:
         if problem := width_problem(row):

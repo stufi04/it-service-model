@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     # it means re-embedding (and a migration if the dimension changes).
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
+    # Minimum text similarity for a past incident to support a suggestion. Set
+    # from hand-written queries (see tests/test_similarity_quality.py and the
+    # README); specific to the embedding model.
+    similarity_threshold: float = 0.40
+
 
 @lru_cache
 def get_settings() -> Settings:
