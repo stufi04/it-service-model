@@ -94,9 +94,14 @@ curl -X POST http://localhost:8000/tenants/tenant-a/upload \
 
 The response is the ingestion report: row counts (ok / flagged / rejected) and every row that wasn't ok, with the reason. Uploading the exact same file again returns the existing report (HTTP 200) instead of ingesting it twice.
 
-Supported so far: `cmdb`. The ticket sources (`alpha`, `beta`, `legacy`) return 501 until their mappers are built.
+Supported so far: `cmdb` and `alpha`. `beta` and `legacy` return 501 until their mappers are built. Upload the CMDB first so tickets can be linked to their CIs (tickets uploaded earlier are linked when the CMDB arrives).
 
-For each tenant's `cmdb_assets.csv` the report shows all rows stored and 2 rows flagged (see [Data problems](#data-problems)).
+What to expect from the provided files (see [Data problems](#data-problems)):
+
+| File | tenant-a | tenant-b |
+|---|---|---|
+| `cmdb_assets.csv` | 60 rows, 2 flagged | 50 rows, 2 flagged |
+| `team_alpha_incidents.csv` | 150 rows, 2 flagged | 130 rows, 1 flagged |
 
 ## Architecture
 
@@ -107,6 +112,12 @@ _TODO: overview and diagram._
 - **CIs are identified by name.** Tickets refer to hosts by name, so a CMDB upload updates the CI with the same name (ignoring case), including its `ci_id`.
 - **Uploads only add or update.** A CI missing from a later CMDB file is left untouched, so a partial export can't remove real CIs. The trade-off: retired CIs aren't removed automatically.
 - **A CI's dependencies are replaced** by the list in its latest row.
+- **Ticket formats are detected from the header.** The client says which tool a file comes from (`source_system`); differences between tenants' exports of the same tool (tenant-b's alpha columns) are recognized by the mapper from the header, so no per-tenant configuration is needed.
+- **Local timestamps use the tenant's timezone**, stored as UTC (`timestamptz`).
+- **A ticket is kept even if its opening time is missing or unreadable** (`opened_at` is optional, the row flagged): for finding similar tickets, the text and resolution matter more than the date.
+- **Priority is stored as a label, `P1` (highest) to `P4`.** A bare number leaves it unclear which way the scale runs; as text the labels still sort by urgency. Each source maps onto this scale.
+- **Unknown values are kept, not guessed.** A priority or status outside the known scale is stored as NULL with the original in `priority_raw` / `status_raw`.
+- **The alpha service isn't stored on the ticket.** A ticket's service comes from its CI in the CMDB; the alpha value is often an alias (`dwh`) and stays in the raw record.
 
 _TODO: more_
 
@@ -132,6 +143,33 @@ Rules for problems a future export could have (none occur in today's files):
 | Different case or surrounding spaces (`Partner API` vs ` partner api`) | Trimmed; treated as the same everywhere (enforced by case-insensitive unique indexes) |
 
 A rejected row keeps only its raw record; nothing else from it is stored.
+
+### Alpha incidents (`team_alpha_incidents.csv`)
+
+Found in the files:
+
+| Problem | Where | Handling |
+|---|---|---|
+| Different column names per tenant (`incident_id, opened_at, priority, …` vs `number, created, prio, state, ci, …`, plus `channel`) | tenant-b | Format detected from the header; `channel` stored when present |
+| Timestamps without a timezone | both | Read as local time in the tenant's timezone (Europe/Berlin, America/New_York) |
+| Ambiguous local time: INC-1019 resolved at `2026-10-25 02:03:03`, inside Berlin's DST fall-back hour | tenant-a | Earlier reading (+02:00) used, row flagged |
+| Priority `P0`, outside the documented `P1`..`P4` (INC-1008) | both | Priority stored as NULL, `P0` kept as raw, row flagged |
+| Service names that are aliases (`dwh`, `monitoring`, `payments`, `vpn`, …), always matching the host's CMDB service | both | Not stored on the ticket (see design decisions) |
+| Assignment team `service-desk` isn't in the CMDB | both | Team created; teams don't have to own CIs |
+| Near-duplicate tickets (INC-1041 / INC-1112: same host and summary, same day, different status) | tenant-b | Both kept: different ids and times, recurring incidents are normal |
+
+Every host matches a CMDB CI, and statuses agree with the resolution times. Rules for problems a future export could have:
+
+| Problem | Handling |
+|---|---|
+| Not UTF-8, or a header matching no known format | Whole file rejected (422) |
+| Wrong number of values; missing id, summary or host; same id twice in one file | Row rejected (the later one for duplicates) |
+| Missing opened_at, priority, status or team | Stored as NULL, row flagged |
+| Unreadable time, or a local time skipped by DST | Stored as NULL, row flagged |
+| Unknown priority or status | Stored as NULL with the raw value, row flagged |
+| Host not in the CMDB | Link kept unresolved, row flagged; linked when a CMDB upload adds the CI |
+| Resolved before opened; resolved/closed without a resolution time, or open with one | Stored as given, row flagged |
+| Ticket id already stored from an earlier upload | Ticket updated, its CI link replaced |
 
 ## How I verified correctness
 
