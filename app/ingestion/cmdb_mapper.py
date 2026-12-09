@@ -15,25 +15,22 @@ Rules (agreed per data decision, see the README's data problems):
   linked automatically once that CI is uploaded).
 """
 
-import csv
-import io
 from typing import Any
 
 from app.ingestion.base import FileFormatError, IngestionContext, Mapper, RowOutcome
+from app.ingestion.csv_utils import read_csv, width_problem
 from app.models.ci import CiFields, NamedEntity
 from app.models.upload import RecordType, SourceSystem
 from app.repositories import (
     ci_dependencies_repository,
     cis_repository,
+    incident_cis_repository,
     named_entities_repository,
     raw_records_repository,
 )
 
 COLUMNS = ("ci_id", "name", "fqdn", "type", "environment", "service", "owner_team", "depends_on")
 DEPENDENCY_SEPARATOR = ";"
-
-# csv.DictReader puts values beyond the header under this key.
-_EXTRA_VALUES = "_extra_values"
 
 _NAMED_ENTITY_COLUMNS = {
     "environment": NamedEntity.ENVIRONMENT,
@@ -47,27 +44,19 @@ class CmdbMapper(Mapper):
     record_type = RecordType.CI
 
     def read_rows(self, content: bytes) -> list[dict[str, Any]]:
-        try:
-            text = content.decode("utf-8-sig")  # tolerates a byte order mark
-        except UnicodeDecodeError as error:
-            raise FileFormatError(f"File is not valid UTF-8: {error}") from None
-
-        reader = csv.DictReader(io.StringIO(text, newline=""), restkey=_EXTRA_VALUES)
-        missing = [column for column in COLUMNS if column not in (reader.fieldnames or [])]
+        header, rows = read_csv(content)
+        missing = [column for column in COLUMNS if column not in header]
         if missing:
             raise FileFormatError(f"Missing column(s): {', '.join(missing)}")
-        try:
-            return list(reader)
-        except csv.Error as error:
-            raise FileFormatError(f"Invalid CSV: {error}") from None
+        return rows
 
     def process_row(
         self, context: IngestionContext, raw_record_id: int, row: dict[str, Any]
     ) -> RowOutcome:
         connection = context.connection
 
-        if width_problem := _width_problem(row):
-            return RowOutcome.rejected(width_problem)
+        if problem := width_problem(row):
+            return RowOutcome.rejected(problem)
 
         values = {column: (row.get(column) or "").strip() for column in COLUMNS}
         ci_id, name, fqdn = values["ci_id"], values["name"], values["fqdn"]
@@ -141,6 +130,8 @@ class CmdbMapper(Mapper):
         # Targets defined later in the file (or in an earlier upload) exist by now.
         connection = context.connection
         ci_dependencies_repository.resolve_unknown_targets(connection)
+        # Incidents uploaded before their host was in the CMDB.
+        incident_cis_repository.resolve_unresolved(connection)
         unresolved = ci_dependencies_repository.list_unresolved_for_upload(
             connection, context.upload_id
         )
@@ -148,16 +139,6 @@ class CmdbMapper(Mapper):
             raw_records_repository.add_flag(
                 connection, raw_record_id, f"depends on {target}, which is not in the CMDB"
             )
-
-
-def _width_problem(row: dict[str, Any]) -> str | None:
-    """A row with more or fewer values than the header has columns."""
-    extra = row.get(_EXTRA_VALUES) or []
-    columns = len(row) - (1 if _EXTRA_VALUES in row else 0)
-    missing = sum(1 for key, value in row.items() if key != _EXTRA_VALUES and value is None)
-    if extra or missing:
-        return f"row has {columns - missing + len(extra)} values, expected {columns}"
-    return None
 
 
 def _parse_dependencies(depends_on: str, name: str) -> tuple[list[str], list[str]]:

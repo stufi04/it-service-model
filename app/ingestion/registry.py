@@ -7,6 +7,7 @@ format. Format variants of the same source (e.g. different column names per
 export) are handled inside that source's mapper.
 """
 
+from app.ingestion.alpha_mapper import AlphaMapper
 from app.ingestion.base import Mapper
 from app.ingestion.cmdb_mapper import CmdbMapper
 from app.models.upload import SourceSystem
@@ -14,6 +15,7 @@ from app.models.upload import SourceSystem
 # One mapper instance per source. Mappers keep no state between calls.
 MAPPERS: dict[SourceSystem, Mapper] = {
     SourceSystem.CMDB: CmdbMapper(),
+    SourceSystem.ALPHA: AlphaMapper(),
 }
 
 
