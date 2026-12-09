@@ -51,3 +51,9 @@ def update_ci(connection: Connection, ci_id: int, fields: CiFields) -> None:
         "raw_record_id = :raw_record_id, updated_at = now() WHERE id = :id"
     )
     connection.execute(query, {**vars(fields), "id": ci_id})
+
+
+def list_host_names(connection: Connection) -> list[str]:
+    """Every CI name and FQDN: the ways a ticket can name a host."""
+    query = text("SELECT name FROM ci UNION SELECT fqdn FROM ci WHERE fqdn IS NOT NULL")
+    return list(connection.execute(query).scalars())

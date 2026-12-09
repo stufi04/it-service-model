@@ -13,9 +13,10 @@ import re
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import Connection, engine_from_config, pool, text
+from sqlalchemy import Connection, engine_from_config, pool
 
 from app.config import get_settings
+from app.db.engine import set_tenant_search_path
 
 config = context.config
 
@@ -35,10 +36,7 @@ if not re.fullmatch(r"tenant_[a-z0-9_]+", schema):
 
 
 def run_migrations(connection: Connection) -> None:
-    # SET LOCAL only lasts until the end of the current transaction, so the
-    # search_path can't leak into later use of a pooled connection.
-    quoted = connection.dialect.identifier_preparer.quote(schema)
-    connection.execute(text(f"SET LOCAL search_path TO {quoted}"))
+    set_tenant_search_path(connection, schema)
     context.configure(
         connection=connection,
         target_metadata=target_metadata,

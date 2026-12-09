@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from app.ingestion.legacy_mapper import normalize_host
+from app.ingestion.hosts import normalize_host
 from tests.helpers import DATA, TENANTS, issues, query, schema_for, upload
 
 HEADER = "Ticket-Nr;Datum;Rechner;Beschreibung;Status;Prio;Bemerkung"

@@ -10,6 +10,10 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://app:app@localhost:5432/service_model"
 
+    # Turns incident text into vectors for the similar-incidents search. Changing
+    # it means re-embedding (and a migration if the dimension changes).
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+
 
 @lru_cache
 def get_settings() -> Settings:

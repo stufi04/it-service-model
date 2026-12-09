@@ -20,6 +20,7 @@ SERVICE_MODEL_TABLES = {
     "ci_dependency",
     "incident",
     "incident_ci",
+    "incident_embedding",
     "alias",
 }
 
