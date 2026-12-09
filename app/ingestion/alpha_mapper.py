@@ -3,7 +3,8 @@
 Tenants run differently configured alpha tools, so the same fields come under
 different column names. The header decides which known format a file has.
 
-Rules (agreed per data decision, see the README's data problems):
+Rules (agreed per data decision, see the README's data problems; the rules
+shared by all ticket sources are in incident_mapper.py):
 - The file is rejected if it isn't UTF-8 or its header matches no known
   format. Extra columns are ignored and column order doesn't matter.
 - Values are trimmed. An incident is identified by its id; a known id is
@@ -26,18 +27,11 @@ from datetime import UTC, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from app.ingestion.base import FileFormatError, IngestionContext, Mapper, RowOutcome
+from app.ingestion.base import FileFormatError, IngestionContext, RowOutcome
 from app.ingestion.csv_utils import read_csv, width_problem
-from app.models.ci import NamedEntity
-from app.models.incident import IncidentFields, IncidentStatus, Priority
-from app.models.upload import RecordType, SourceSystem
-from app.repositories import (
-    cis_repository,
-    incident_cis_repository,
-    incidents_repository,
-    named_entities_repository,
-    raw_records_repository,
-)
+from app.ingestion.incident_mapper import FieldLabels, IncidentDraft, IncidentMapper
+from app.models.incident import IncidentStatus, MatchKey, Priority
+from app.models.upload import SourceSystem
 
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 
@@ -101,7 +95,6 @@ STATUSES = {
     "resolved": IncidentStatus.RESOLVED,
     "closed": IncidentStatus.CLOSED,
 }
-_DONE = {IncidentStatus.RESOLVED, IncidentStatus.CLOSED}
 
 
 def detect_format(columns: list[str] | set[str]) -> AlphaFormat | None:
@@ -130,9 +123,9 @@ def parse_local_time(value: str, timezone: ZoneInfo) -> tuple[datetime | None, s
     return earlier, None
 
 
-class AlphaMapper(Mapper):
+class AlphaMapper(IncidentMapper):
     source_system = SourceSystem.ALPHA
-    record_type = RecordType.INCIDENT
+    host_key = MatchKey.NAME  # hosts are CI names
 
     def read_rows(self, content: bytes) -> list[dict[str, Any]]:
         header, rows = read_csv(content)
@@ -141,11 +134,7 @@ class AlphaMapper(Mapper):
             raise FileFormatError(f"Header matches no known alpha format; expected {expected}")
         return rows  # stored as received; the format is detected again per row
 
-    def process_row(
-        self, context: IngestionContext, raw_record_id: int, row: dict[str, Any]
-    ) -> RowOutcome:
-        connection = context.connection
-
+    def parse(self, context: IngestionContext, row: dict[str, Any]) -> IncidentDraft | RowOutcome:
         if problem := width_problem(row):
             return RowOutcome.rejected(problem)
 
@@ -165,16 +154,6 @@ class AlphaMapper(Mapper):
         if missing_required:
             return RowOutcome.rejected(f"missing {', '.join(missing_required)}")
 
-        existing = incidents_repository.find_by_external_id(
-            connection, SourceSystem.ALPHA, external_id
-        )
-        if existing is not None:
-            upload_id, row_number = raw_records_repository.get_position(
-                connection, existing.raw_record_id
-            )
-            if upload_id == context.upload_id:
-                return RowOutcome.rejected(f"duplicate of row {row_number} ({external_id})")
-
         flags: list[str] = []
         missing_optional = [
             column
@@ -191,7 +170,6 @@ class AlphaMapper(Mapper):
             times[column], problem = parse_local_time(raw, timezone) if raw else (None, None)
             if problem:
                 flags.append(f"{column} {raw} {problem}")
-        opened_at, closed_at = times[fmt.opened_at], times[fmt.resolved_at]
 
         priority_raw = value(fmt.priority)
         priority = PRIORITIES.get(priority_raw.upper())
@@ -203,42 +181,26 @@ class AlphaMapper(Mapper):
         if status_raw and status is None:
             flags.append(f"unknown {fmt.status} '{status_raw}'")
 
-        if opened_at and closed_at and closed_at < opened_at:
-            flags.append(f"{fmt.resolved_at} is before {fmt.opened_at}")
-        if status in _DONE and not value(fmt.resolved_at):
-            flags.append(f"{fmt.status} {status_raw} but no {fmt.resolved_at}")
-        if status is not None and status not in _DONE and value(fmt.resolved_at):
-            flags.append(f"{fmt.status} {status_raw} but {fmt.resolved_at} is set")
-
-        team = value(fmt.team)
-        fields = IncidentFields(
-            source=SourceSystem.ALPHA,
+        return IncidentDraft(
             external_id=external_id,
             title=summary,
+            labels=FieldLabels(
+                opened_at=fmt.opened_at,
+                closed_at=fmt.resolved_at,
+                status=fmt.status,
+                host=fmt.host,
+            ),
             description=None,  # alpha has only a summary
             closing_note=value(fmt.resolution) or None,
             status=status,
             status_raw=status_raw or None,
             priority=priority,
             priority_raw=priority_raw or None,
-            assigned_team_id=named_entities_repository.get_or_create_id(
-                connection, NamedEntity.TEAM, team
-            )
-            if team
-            else None,
+            team=value(fmt.team) or None,
             channel=value(fmt.channel) or None,
-            opened_at=opened_at,
-            closed_at=closed_at,
-            raw_record_id=raw_record_id,
+            opened_at=times[fmt.opened_at],
+            closed_at=times[fmt.resolved_at],
+            closed_at_given=bool(value(fmt.resolved_at)),
+            hosts=(host,),
+            flags=tuple(flags),
         )
-        if existing is None:
-            incident_id = incidents_repository.insert_incident(connection, fields)
-        else:
-            incident_id = existing.id
-            incidents_repository.update_incident(connection, existing.id, fields)
-
-        if cis_repository.find_by_name(connection, host) is None:
-            flags.append(f"{fmt.host} {host} is not in the CMDB")
-        incident_cis_repository.replace_for_incident(connection, incident_id, [host])
-
-        return RowOutcome.flagged(*flags) if flags else RowOutcome.ok()

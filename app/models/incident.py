@@ -23,6 +23,13 @@ class Priority(StrEnum):
     P4 = "P4"
 
 
+class MatchKey(StrEnum):
+    """Which CI attribute a ticket's host refers to. The value is the ci column."""
+
+    NAME = "name"
+    FQDN = "fqdn"
+
+
 class MatchMethod(StrEnum):
     """How an incident's host was matched to a CI."""
 

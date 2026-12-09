@@ -9,6 +9,7 @@ export) are handled inside that source's mapper.
 
 from app.ingestion.alpha_mapper import AlphaMapper
 from app.ingestion.base import Mapper
+from app.ingestion.beta_mapper import BetaMapper
 from app.ingestion.cmdb_mapper import CmdbMapper
 from app.models.upload import SourceSystem
 
@@ -16,6 +17,7 @@ from app.models.upload import SourceSystem
 MAPPERS: dict[SourceSystem, Mapper] = {
     SourceSystem.CMDB: CmdbMapper(),
     SourceSystem.ALPHA: AlphaMapper(),
+    SourceSystem.BETA: BetaMapper(),
 }
 
 

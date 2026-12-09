@@ -15,7 +15,7 @@ def insert_raw_record(
     record_type: RecordType,
     upload_id: int,
     row_number: int,
-    payload: dict[str, Any],
+    payload: Any,
 ) -> int:
     query = text(
         "INSERT INTO raw_record (type, upload_id, row_number, payload, status) "

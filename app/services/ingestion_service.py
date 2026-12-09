@@ -135,9 +135,7 @@ def _start_upload(
             return existing.id, None
 
 
-def _ingest_row(
-    context: IngestionContext, mapper: Mapper, row_number: int, row: dict[str, Any]
-) -> None:
+def _ingest_row(context: IngestionContext, mapper: Mapper, row_number: int, row: Any) -> None:
     connection = context.connection
     raw_record_id = raw_records_repository.insert_raw_record(
         connection,
