@@ -21,6 +21,9 @@ from app.config import Settings
 _base_url = make_url(os.environ.get("DATABASE_URL", Settings().database_url))
 TEST_DATABASE_URL = _base_url.set(database=f"{_base_url.database}_test")
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL.render_as_string(hide_password=False)
+# Tests never call a real LLM, even if a key is set in the shell or .env. The
+# LLM writer is tested with a fake transport (test_resolution_writer.py).
+os.environ["LLM_API_KEY"] = ""
 
 
 @pytest.fixture

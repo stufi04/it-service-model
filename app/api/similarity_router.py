@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.dependencies import get_tenant_or_404
 from app.models.similarity import (
+    FallbackReason,
     NoSuggestionReason,
     RankedIncident,
     SimilarityResult,
@@ -68,7 +69,13 @@ class SimilarTicketOut(BaseModel):
 class SuggestionOut(BaseModel):
     text: str
     based_on: list[str] = Field(description="Ids of the tickets the suggestion draws on.")
-    generated_by: str
+    generated_by: str = Field(
+        description="llm, or extractive: the recorded resolution of those tickets."
+    )
+    fallback_reason: FallbackReason | None = Field(
+        description="Why it is extractive although an LLM is configured (timeout, rate "
+        "limit, error, invalid answer); null otherwise."
+    )
 
 
 class SimilarIncidentsOut(BaseModel):
@@ -77,8 +84,8 @@ class SimilarIncidentsOut(BaseModel):
     confident: bool
     suggestion: SuggestionOut | None
     reason: NoSuggestionReason | None = Field(
-        description="Why there is no suggestion: no_close_match, not_enough_matches or "
-        "matches_disagree."
+        description="Why there is no suggestion: no_close_match, not_enough_matches, "
+        "matches_disagree or llm_declined (the LLM judged the matches don't apply)."
     )
 
     @classmethod
@@ -92,6 +99,7 @@ class SimilarIncidentsOut(BaseModel):
                 text=suggestion.text,
                 based_on=list(suggestion.based_on),
                 generated_by=suggestion.generated_by,
+                fallback_reason=suggestion.fallback_reason,
             )
             if suggestion
             else None,

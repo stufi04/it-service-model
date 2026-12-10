@@ -6,6 +6,8 @@
    same CI, CI type or service.
 4. A suggestion is made only if enough close matches agree on a resolution
    (app/similarity/ranking.py); otherwise the result says why not.
+5. The resolution writer phrases it, and may decline if it judges the matches
+   don't apply (app/similarity/resolution_writer.py).
 """
 
 from sqlalchemy import Connection
@@ -15,12 +17,17 @@ from app.db.engine import tenant_transaction
 from app.ingestion.hosts import host_lookups
 from app.models.ci import Ci
 from app.models.incident import MatchKey
-from app.models.similarity import Agreement, ResolvedHost, SimilarityResult
+from app.models.similarity import (
+    Agreement,
+    NoSuggestionReason,
+    ResolvedHost,
+    SimilarityResult,
+)
 from app.models.tenant import Tenant
 from app.repositories import cis_repository, incident_embeddings_repository
 from app.similarity.embedder import get_embedder
 from app.similarity.ranking import find_agreement, rank
-from app.similarity.resolution_writer import get_resolution_writer
+from app.similarity.resolution_writer import ResolutionWriter, get_resolution_writer
 from app.similarity.text import mask_hosts
 
 # How many nearest incidents to rank. Well above the most returned (20): many
@@ -30,8 +37,14 @@ CANDIDATES = 50
 
 
 def find_similar(
-    tenant: Tenant, description: str, *, host: str | None = None, limit: int = 5
+    tenant: Tenant,
+    description: str,
+    *,
+    host: str | None = None,
+    limit: int = 5,
+    writer: ResolutionWriter | None = None,
 ) -> SimilarityResult:
+    """writer defaults to the configured one (LLM if a key is set)."""
     embedder = get_embedder()
     with tenant_transaction(tenant.schema_name) as connection:
         ci = _find_ci(connection, host) if host else None
@@ -44,16 +57,16 @@ def find_similar(
 
     ranked = rank(nearest, ci)
     agreement = find_agreement(ranked, get_settings().similarity_threshold)
-    suggestion = (
-        get_resolution_writer().write(description, agreement)
-        if isinstance(agreement, Agreement)
-        else None
-    )
+    suggestion, reason = None, agreement
+    if isinstance(agreement, Agreement):
+        # Outside the database transaction: the writer may call an external API.
+        suggestion = (writer or get_resolution_writer()).write(description, agreement)
+        reason = None if suggestion else NoSuggestionReason.LLM_DECLINED
     return SimilarityResult(
         host=ResolvedHost(given=host, ci_name=ci.name if ci else None) if host else None,
         similar=tuple(ranked[:limit]),
         suggestion=suggestion,
-        reason=None if isinstance(agreement, Agreement) else agreement,
+        reason=reason,
     )
 
 
