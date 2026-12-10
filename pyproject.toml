@@ -14,6 +14,7 @@ dependencies = [
     "alembic>=1.14",
     "tzdata>=2026.6",           # IANA time zones for zoneinfo, independent of the OS
     "fastembed>=0.7.4",         # local text embeddings (ONNX Runtime, no PyTorch)
+    "httpx>=0.28",              # calls the LLM API (OpenAI-compatible chat completions)
 ]
 
 [dependency-groups]

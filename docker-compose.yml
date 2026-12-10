@@ -20,6 +20,9 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://app:app@db:5432/service_model
+      # Optional: an LLM API key (Groq by default, see app/config.py) for the
+      # suggested resolution. Set it in your shell or in .env; empty = no LLM.
+      LLM_API_KEY: ${LLM_API_KEY:-}
     ports:
       - "8000:8000"
     depends_on:
