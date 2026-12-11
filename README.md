@@ -199,9 +199,12 @@ flowchart LR
 
 ## Design decisions and trade-offs
 
+The design decisions made before implementation, including the stack, are in [DESIGN_NOTES.md](DESIGN_NOTES.md), and the Part 2 decisions are in [its Part 2 section](DESIGN_NOTES.md#part-2---ai-assistant). These are some other decisions that came up during implementation:
+
 ### Uploads
 
 - **The client says which tool a file comes from** (`source_system`). I think better to be explicit than have the code guess. Differences between tenants' exports of the same tool (tenant-b's alpha columns) are recognized by the mapper from the header, so no per-tenant configuration is needed.
+- **Re-uploading the same file is safe.** Each upload stores a SHA-256 hash of the file's content (unique per tenant). The same file again returns the earlier report (HTTP 200) instead of ingesting it twice; if the earlier attempt failed, it is retried using the same upload record. The same content sent as a different `source_system` is refused (409). This is based on the content rather than a client-sent idempotency key, so clients get it without doing anything. The trade-off: a re-export with any byte changed (e.g. rows in a different order) is processed again, which is harmless because uploads only add or update.
 - **Modularity - all ticket sources share one ingestion path.** The three ticket formats (alpha, beta, legacy) differ only in how a row is read. Each source's mapper only does that: it turns its row into the same `ParsedIncident` (title, times, priority, status, host…), without touching the database. Everything after that is written once, in the shared `IncidentMapper` base class: detecting duplicate ticket ids, finding or creating the team, inserting or updating the ticket, linking it to its CIs, and the consistency checks. Supporting a new ticket tool therefore means writing one `parse` method.
 - **Uploads only add or update.** A CI missing from a later CMDB file is left untouched, so a partial export can't remove real CIs. The trade-off: retired CIs aren't removed automatically. Some aspects of multiple uploads are considered (e.g. replacing data for an existing CI, backfilling dependencies), but this is largely left out of scope.
 - **Unknown values are kept, not guessed.** A guiding principle is record what possible, but flag inconsistencies. Never guess. E.g. unmatched priority or no opened_at - add the incident, make the field null, flag the row. 
@@ -333,9 +336,9 @@ Additionally, Claude Code:
 - wrote parts of the README draft
 
 Some concrete examples of where I overrode Claude Code:
-- I proposed to update the code structure, as I expect it to be (3-layer structure)
+- I asked it to refactor the code structure, as I expect it to be (3-layer structure)
 - it set too big of a timeout to the LLM, which could result in a bad user experience on the similarity endpoint, so I updated it
-- I asked it to remove an Embedder abstraction which didn't seem needed at the moment ( YAGNI principle)
+- I asked it to remove an Embedder abstraction which didn't seem needed at the moment (YAGNI principle)
 
 Some concrete examples of thìngs I pushed it on:
 - checking claims it makes against the implementation ("is completing the dependency link automatically a feature we have currently?")
